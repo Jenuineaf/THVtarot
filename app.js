@@ -72,7 +72,7 @@ const LINES = {
   year: 'The whole year, then. How bold of you. Tell me the day you were born, and I shall find the card that rules your year. Come closer.'
 };
 const face = new Image(), lips = new Image(), pen = $('bust').getContext('2d');
-let mouth = 0, lids = 0, voice, wink;
+let mouth = 0, lids = 0, voice, wink, lazy;
 // talk.webp: four mouths (180 x 130) on top, two blinks (140 x 60) below
 const paintFace = () => {
   if (!face.complete || !face.naturalWidth) return;
@@ -81,11 +81,16 @@ const paintFace = () => {
   if (!lips.complete || !lips.naturalWidth) return;
   const patch = (...p) => { pen.clearRect(p[4],p[5],p[6],p[7]); pen.drawImage(lips, ...p); };
   if (lids) patch((lids-1)*140, 130, 140, 60, 445, 118, 140, 60);
-  if (mouth) patch(mouth*180, 0, 180, 130, 415, 175, 180, 130);
+  if (mouth > .01) {
+    // melt one mouth shape into the next, so it never jumps
+    const m = Math.floor(mouth), f = mouth - m;
+    patch(m*180, 0, 180, 130, 415, 175, 180, 130);
+    if (f > .01) { pen.globalAlpha = f; pen.drawImage(lips, (m+1)*180, 0, 180, 130, 415, 175, 180, 130); pen.globalAlpha = 1; }
+  }
 };
 face.onload = lips.onload = paintFace;
 face.src = 'seated.webp'; lips.src = 'talk.webp';
-const hush = () => { clearTimeout(voice); clearTimeout(wink); mouth = lids = 0; paintFace(); };
+const hush = () => { clearTimeout(voice); cancelAnimationFrame(lazy); clearTimeout(wink); mouth = lids = 0; paintFace(); };
 const blink = () => {
   [[1,0],[2,45],[1,125],[0,170]].forEach(([l,t]) => setTimeout(() => { lids = l; paintFace(); }, t));
   wink = setTimeout(blink, 2200 + Math.random()*2600);
@@ -97,21 +102,30 @@ const speak = text => {
   $('speech').classList.toggle('done', FX.still);
   if (FX.still) return words.forEach(w => w.className = 'on');
   wink = setTimeout(blink, 1500);
-  let i = 0;
+  let i = 0, talking = false;
   const next = () => {
     const w = words[i++];
-    if (!w) { $('speech').classList.add('done'); return; }
+    if (!w) { talking = false; $('speech').classList.add('done'); return; }
     w.className = 'on';
-    // one open and close of the mouth for every syllable, roughly
-    const beats = Math.max(1, (w.textContent.match(/[aeiouy]+/gi) || []).length), shapes = [];
-    for (let b = 0; b < beats; b++) shapes.push(1, 2 + (Math.random() < .45), 1);
-    const pause = /[.!?]$/.test(w.textContent) ? 460 : /,$/.test(w.textContent) ? 230 : 40;
-    const move = () => {
-      mouth = shapes.shift() ?? 0; paintFace();
-      voice = mouth ? setTimeout(move, 62) : setTimeout(next, pause);
-    };
-    move();
+    talking = true;
+    const end = /[.!?]$/.test(w.textContent);
+    if (end) talking = false;
+    voice = setTimeout(next, end ? 900 : /,$/.test(w.textContent) ? 480 : 240);
   };
+  // his mouth drifts slowly and barely opens. It does not follow the words, he is far too relaxed for that
+  let from = 0, to = 0, t0 = 0, len = 1;
+  const drift = t => {
+    const p = Math.min(1, (t - t0)/len);
+    if (p >= 1) {
+      from = to; t0 = t;
+      to = !talking ? 0 : from > .5 ? Math.random()*.25 : .8 + Math.random()*1.1;
+      len = 380 + Math.random()*260;
+    }
+    const m = from + (to - from)*(p >= 1 ? 0 : p*p*(3 - 2*p));
+    if (Math.abs(m - mouth) > .004) { mouth = m; paintFace(); }
+    lazy = requestAnimationFrame(drift);
+  };
+  lazy = requestAnimationFrame(drift);
   voice = setTimeout(next, 900);
 };
 const talk = (ask, focus) => { st.ask = ask; show('talk', focus); speak(LINES[ask]); };
