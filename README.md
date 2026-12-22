@@ -20,7 +20,7 @@ Open `index.html` in a browser. There is nothing to install.
 | `app.js` | The table scene, shuffling, picking, the yearly maths |
 | `style.css` | Colours, fonts, layout |
 | `prince.webp` | The prince on the first screen |
-| `seated.webp`, `talk.webp` | The prince at his table, and his talking and blinking frames |
+| `seated.webp`, `blink.webp` | The prince at his table, and his blinking eyes |
 | `wings.js` | His wings |
 | `fx.js` | The gold background, glitter and card spell |
 | `index.html` | The page |

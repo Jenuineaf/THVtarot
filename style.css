@@ -102,6 +102,7 @@ svg{display:block}
 #start button{font-size:23px;min-height:66px}
 #topics [aria-pressed=true]{background:linear-gradient(160deg,#fbe7ae,#d8a94a 55%,#f7dc95)}
 #answer{display:grid;gap:12px}
+#closing{font-size:23px;font-style:italic;text-align:center;color:var(--deep);padding:2px 8px 6px;text-wrap:balance}
 #answer.new{animation:arrive .9s}
 
 /* 78 cards in a circle, face down on the table */
