@@ -1,4 +1,4 @@
-# Tarot with your bestie
+# Tarot with your prince
 
 Pick a topic, pick a card, and a handsome prince tells you what it means. Pearl, liquid gold and a lot of glitter.
 
