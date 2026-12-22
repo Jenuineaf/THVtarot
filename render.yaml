@@ -1,7 +1,7 @@
 # Render reads this to publish the app as a free static site.
 services:
   - type: web
-    name: bestie-tarot
+    name: prince-tarot
     runtime: static
     buildCommand: ""
     staticPublishPath: .
