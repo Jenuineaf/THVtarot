@@ -30,7 +30,8 @@ const back = `<svg viewBox="0 0 220 340" aria-hidden="true">${backArt}</svg>`;
 
 // ---------- the magic circle ----------
 const ring = `<svg viewBox="-200 -200 400 400" aria-hidden="true"><g fill="none" stroke="#c6912f" stroke-width="2">${[194,184,150,96].map(r=>`<circle r="${r}"/>`).join('')}${[0,30,60].map(a=>`<path transform="rotate(${a})" stroke-width="1.5" d="M0-150L130 75H-130ZM0 150L-130-75H130Z"/>`).join('')}${Array.from({length:72},(_,i)=>`<path transform="rotate(${i*5})" d="M0-184V${i%6?-177:-168}"/>`).join('')}<circle r="189" stroke="#fffaf1" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 11"/></g>${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30}) translate(0 -150)"><circle r="13" fill="#fffaf1" stroke="#c6912f" stroke-width="2"/>${S(0,0,10,'g',i%2?4:6,i%2?.3:.5)}</g>`).join('')}</svg>`;
-$('hero').innerHTML = `<div class="aura"></div><div class="halo">${ring}</div><div class="wings">${PRINCE.wings}</div><div class="prince">${PRINCE.body}</div><div class="lid">${PRINCE.lids}</div>` + [0,1,2].map(() => `<div class="orb">${back}</div>`).join('');
+$('halo').innerHTML = ring;
+$('wings').innerHTML = WINGS;
 document.querySelector('.stage .ring').innerHTML = ring;
 const calm = () => $('calm').textContent = FX.still ? 'Bring the magic back' : 'Pause the magic';
 calm();

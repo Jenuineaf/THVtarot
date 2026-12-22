@@ -69,7 +69,8 @@ const FX = (() => {
 
   // ribbons of light: two drift around the page, more spiral in during a spell
   const ribbons = [0,1].map(i => ({pts:[], i}));
-  let spell = null;
+  let spell = null, embers = [];
+  const palm = [[],[],[]], prince = document.getElementById('prince');
   const ribbon = (pts, w, a) => {
     for (const [col, k] of [['255,205,95', 3.4], ['255,246,214', 1]]) for (let i = 1; i < pts.length; i++) {
       const f = i / pts.length;
@@ -95,6 +96,22 @@ const FX = (() => {
       if (r.pts.length > 90) r.pts.shift();
       ribbon(r.pts, 2.4, .7);
     }
+    // light pouring from the prince's hand and card
+    if (prince.offsetParent) {
+      const b = prince.getBoundingClientRect(), hx = b.left + b.width*.17, hy = b.top + b.height*.37;
+      for (const [i, r] of palm.entries()) {
+        if (gap) r.length = 0;
+        const a = T * (2.1 + i*.5) + i*2.1, q = b.width * (.13 + .07*Math.sin(T*.8 + i*2));
+        r.push([Math.cos(a)*q, Math.sin(a)*q*(i ? .5 : 1.1) - b.width*.02]); if (r.length > 50) r.shift();
+        c.save(); c.translate(hx, hy); ribbon(r, 2.8, .95); c.restore();
+      }
+      if (embers.length < 60 && Math.random() < .6) {
+        const tarot = Math.random() < .35;
+        embers.push({x: tarot ? b.left + b.width*R(.83,.94) : hx + R(-.08,.08)*b.width, y: tarot ? b.top + b.height*R(.35,.46) : hy + R(-.04,.04)*b.height, vx:R(-16,16), v:R(18,52), s:R(5,13), k:Math.floor(R(0,3)), l:R(1.2,2.8), t:0});
+      }
+    }
+    embers = embers.filter(e => (e.t += dt) < e.l);
+    for (const e of embers) { e.y -= e.v*dt; e.x += e.vx*dt; star(e.x, e.y, e.s, e.k, Math.sin(Math.PI*e.t/e.l), e.t); }
     for (const d of dust) {
       d.y -= d.v * dt; d.x += Math.sin(T + d.p) * 8 * dt; if (d.y < -20) { d.y = H + 20; d.x = R(0,W); }
       const tw = Math.max(0, Math.sin(T * d.w + d.p)); if (tw > .02) star(d.x, d.y, d.s * (.35 + tw * .65), d.k, tw, d.p * .2);

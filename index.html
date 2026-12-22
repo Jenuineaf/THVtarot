@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tarot with your bestie</title>
-<meta name="claude:search" content="A tarot card app with illustrated major arcana. You choose a topic (your day, love, work and school, money or friendships), pick a face-down card, and see its traditional upright or reversed meaning plus today's impact in the voice of a funny male best friend. A yearly reading works out your year card and deals a card for each month. Royal fantasy look in pearl, ivory and liquid gold, with drifting glitter, feathers, magic circles and a silver-haired winged prince. Also: daily tarot pull, year ahead spread, fortune teller.">
+<meta name="claude:search" content="A tarot card app with illustrated major arcana. You choose a topic (your day, love, work and school, money or friendships), pick a face-down card, and see its traditional upright or reversed meaning plus today's impact in the voice of a funny male best friend. A yearly reading works out your year card and deals a card for each month. Royal fantasy look in pearl, ivory and liquid gold, with drifting glitter, feathers, magic circles and a winged prince in an ivory coat. Also: daily tarot pull, year ahead spread, fortune teller.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -20,8 +20,15 @@
 
 <main id="home" class="view">
   <div class="guy">
-    <p class="say panel">You made it. The cards have been whispering about you all day. So, what are we being nosy about?</p>
-    <div class="hero" id="hero"></div>
+    <div class="hero">
+      <div class="aura"></div>
+      <div class="halo" id="halo"></div>
+      <div class="wings" id="wings"></div>
+      <img id="prince" src="prince.webp" width="1099" height="1431" alt="Your bestie, a dark-haired prince in an embroidered ivory coat, reaching out a hand full of golden light and holding a glowing tarot card">
+      <div class="glow hand"></div>
+      <div class="glow tarot"></div>
+      <p class="say panel">You made it. So, what are we being nosy about?</p>
+    </div>
   </div>
   <div class="ask panel">
     <h1 id="h-home" tabindex="-1">What are we reading today?</h1>
@@ -86,7 +93,7 @@
 
 <script src="art.js"></script>
 <script src="cards.js"></script>
-<script src="prince.js"></script>
+<script src="wings.js"></script>
 <script src="fx.js"></script>
 <script src="app.js"></script>
 </body>

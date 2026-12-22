@@ -18,7 +18,8 @@ Open `index.html` in a browser. There is nothing to install.
 | `art.js` | The card pictures |
 | `app.js` | Shuffling, picking, the yearly maths |
 | `style.css` | Colours, fonts, layout |
-| `prince.js` | The prince and his wings |
+| `prince.webp` | The prince |
+| `wings.js` | His wings |
 | `fx.js` | Liquid gold, glitter, feathers and light |
 | `index.html` | The page |
 
