@@ -41,11 +41,25 @@ $('topics').innerHTML = TOPICS.map((t,i) => topicButton(i, t[1], t[3])).join('')
 // ---------- shared ----------
 // st: v = screen, t = topic, c = card number, r = reversed
 let st = {v:'home', t:0, c:-1, r:false}, deal = [], timer;
+// each screen is a step in the browser's history, so the phone's own back button works too
+const DEPTH = {home:0, table:1, year:1, read:2};
+let depth = 0, canTrack = true;
+try { history.replaceState({v:'home'}, ''); } catch { canTrack = false; }
+const track = v => {
+  const d = DEPTH[v];
+  try {
+    if (canTrack && d > depth) for (let i = depth+1; i <= d; i++) history.pushState({v: i === d ? v : 'table'}, '');
+    else if (canTrack && d < depth) history.go(d - depth);
+  } catch { canTrack = false; }
+  depth = d;
+};
 const show = (v, focus) => {
   clearTimeout(timer);
   $('spell')?.remove();
   if (v !== st.v) document.body.className = 'go';
   st.v = v;
+  $('goback').hidden = v === 'home';
+  track(v);
   for (const id of ['home','table','read','year']) $(id).hidden = id !== v;
   scrollTo(0,0);
   if (focus) $({home:'h-home', table:'h-table', read:'name', year:'h-year'}[v]).focus({preventScroll:true});
@@ -61,6 +75,7 @@ const title = (n, r) => CARDS[n].name + (r ? ', reversed' : '');
 
 // ---------- daily reading ----------
 const fan = $('spread');
+let spot = null;   // where the fan was when a card was picked
 // bend the row into an arc around whatever is in the middle of the screen
 const bend = () => {
   const w = fan.clientWidth, mid = fan.scrollLeft + w/2, half = Math.max(w/2, 300);
@@ -77,6 +92,15 @@ const lay = focus => {
   fan.innerHTML = deal.map((_,i) => `<button data-i="${i}" tabindex="${i===39?0:-1}" aria-label="Face-down card ${i+1} of ${deal.length}" style="--i:${Math.abs(i-39)}"><img src="${backPic}" alt="" draggable="false"></button>`).join('');
   show('table', focus);
   fan.scrollLeft = (fan.scrollWidth - fan.clientWidth) / 2;
+  bend();
+};
+// back to the same cards you were choosing from
+const table = focus => {
+  if (!fan.children.length) return lay(focus);
+  fan.className = '';
+  const x = fan.scrollLeft;
+  show('table', focus);
+  fan.scrollLeft = spot ?? x;
   bend();
 };
 const read = focus => {
@@ -210,11 +234,20 @@ fan.addEventListener('click', e => {
   if (!b || fan.className || moved) return;
   const box = b.getBoundingClientRect();
   fan.className = 'done';
+  spot = fan.scrollLeft;
   cast(deal[+b.dataset.i], box);
 });
 $('shuffle').addEventListener('click', () => lay());
 $('again').addEventListener('click', () => lay(true));
-for (const id of ['back','topic','yback']) $(id).addEventListener('click', () => show('home', true));
+$('topic').addEventListener('click', () => show('home', true));
+$('goback').addEventListener('click', () => st.v === 'read' ? table(true) : show('home', true));
+addEventListener('popstate', e => {
+  const v = e.state?.v || 'home';
+  if (DEPTH[v] === depth) return;   // our own step back
+  depth = DEPTH[v];
+  if ($('spell')) FX.end();
+  if (v === 'table') table(true); else if (v === 'year') year(true); else if (v === 'read' && st.c >= 0) read(true); else show('home', true);
+});
 $('bday').addEventListener('submit', e => e.preventDefault());
 $('bday').addEventListener('change', () => {
   const y = +$('by').value;

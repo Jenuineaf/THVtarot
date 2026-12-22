@@ -32,7 +32,11 @@ svg{display:block}
 .act button:first-child{background:linear-gradient(160deg,#fbe7ae,#d8a94a 55%,#f7dc95)}
 .act{display:flex;flex-wrap:wrap;gap:14px}
 .act button,.bar button{min-height:50px;padding:0 26px}
-.bar{width:100%;max-width:1100px;display:flex;justify-content:space-between;gap:12px}
+.bar{width:100%;max-width:1100px;display:flex;justify-content:flex-end;gap:12px}
+/* always in reach, on every screen but the first */
+#goback{position:fixed;z-index:40;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;min-height:50px;padding:0 22px 0 16px;background:linear-gradient(160deg,#fbe7ae,#d8a94a 55%,#f7dc95);border:1.5px solid #a06f22;border-radius:99px;box-shadow:0 0 0 3px #fffdf8,0 6px 20px rgba(75,48,20,.4)}
+#goback:hover{box-shadow:0 0 0 3px #fffdf8,0 0 26px 6px rgba(255,214,120,.95)}
+#goback svg{width:24px;height:24px}
 
 /* home */
 #home{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:0 20px;padding:0 max(3vw,16px)}
@@ -58,7 +62,7 @@ svg{display:block}
 #topics .o{stroke-width:2;stroke:var(--deep)}
 
 /* pick a card */
-#table{padding:20px 16px 30px;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,30px);text-align:center}
+#table{padding:16px 16px 30px;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,30px);text-align:center}
 #table .panel{padding:20px 30px;max-width:640px}
 #table p{margin-top:8px;text-wrap:balance}
 #swipe{font-weight:700;margin:0!important}
@@ -100,7 +104,7 @@ svg{display:block}
 @keyframes pour{to{background-position:100% 0}}
 
 /* my year */
-#year{padding:20px max(3vw,16px) 48px;display:grid;gap:26px;align-content:start;justify-items:center}
+#year{padding:88px max(3vw,16px) 48px;display:grid;gap:26px;align-content:start;justify-items:center}
 #year .panel{width:100%;max-width:1100px;padding:clamp(20px,3vw,40px)}
 form{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 label{font-weight:700;display:grid;gap:4px;flex:1 1 110px;max-width:220px}
@@ -124,6 +128,7 @@ select{font:700 20px "Cormorant Garamond",Georgia,serif;min-height:50px;padding:
 #home{display:block;padding-block:16px}
 .guy{top:16px;height:auto;margin-bottom:-34px}.hero{width:100%}
 .ask{margin-block:0}
+#read{padding-top:72px}
 .ask{padding-top:28px}
 .card{width:min(56%,230px)}.stage .ring{width:104%}
 .act button{flex:1 1 auto}
