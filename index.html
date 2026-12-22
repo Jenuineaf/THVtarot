@@ -19,25 +19,42 @@
 <div id="flash"></div>
 <button id="goback" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4M11 5L4 12L11 19"/></svg>Go back</button>
 
-<main id="scene" class="view">
-  <div id="him">
-    <div class="aura"></div>
-    <div class="halo" id="halo"></div>
-    <div class="wings" id="wings"></div>
-    <div class="throne" id="throne"></div>
-    <img id="prince" src="prince.webp" width="1099" height="1431" alt="Your prince, a dark-haired prince in an embroidered ivory coat, seated across the table with his hand held out to you and a glowing tarot card in the other">
-    <div class="glow hand"></div>
-    <div class="glow tarot"></div>
+<main id="home" class="view">
+  <div class="guy">
+    <div class="hero">
+      <div class="aura"></div>
+      <div class="halo"></div>
+      <div class="wings"></div>
+      <img id="prince" src="prince.webp" width="1099" height="1431" alt="Your prince, a dark-haired prince in an embroidered ivory coat, reaching out a hand full of golden light and holding a glowing tarot card">
+      <div class="glow hand"></div>
+      <div class="glow tarot"></div>
+      <p class="say panel">At last, you are here. Tell me, what weighs upon your heart?</p>
+    </div>
   </div>
+  <div class="ask panel">
+    <h1 id="h-home" tabindex="-1">What shall the cards reveal?</h1>
+    <div id="start"></div>
+    <p class="src" style="text-align:center">For reflection and fun</p>
+  </div>
+</main>
+
+<main id="scene" class="view" hidden>
+  <div id="him"><div class="push">
+    <div class="aura"></div>
+    <div class="halo"></div>
+    <div class="wings"></div>
+    <div class="throne" id="throne"></div>
+    <canvas id="bust" width="930" height="800" role="img" aria-label="The prince, seated on his throne across the table, speaking to you"></canvas>
+  </div></div>
   <div class="disc shade"></div>
   <div class="disc rim"></div>
   <div class="disc" id="top">
     <div class="cloth" id="cloth"></div>
     <div id="spread" role="group" aria-label="The full deck, face down in a circle"></div>
   </div>
-  <h1 id="say" class="panel" tabindex="-1"></h1>
-  <div class="corner"><button id="toyear">The year ahead</button><button id="shuffle">Shuffle again</button></div>
-  <div class="foot"><button id="sit">Tap to come to the table</button><p id="note"></p></div>
+  <div id="speech" class="panel"><p id="words" tabindex="-1"></p><button id="sit">Tap anywhere to continue</button></div>
+  <h2 id="say" class="panel" tabindex="-1">Choose the card that calls to you.</h2>
+  <div class="corner"><button id="shuffle">Shuffle again</button></div>
 </main>
 
 <main id="read" class="view" hidden>

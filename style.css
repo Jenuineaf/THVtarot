@@ -25,26 +25,45 @@ svg{display:block}
 .panel,.card{position:relative;z-index:2}
 /* pearl plaques with a gilded edge, and light that sweeps across */
 .panel{background:var(--pearl);border:1px solid var(--g);box-shadow:0 0 0 5px rgba(255,251,244,.75),0 0 0 6px var(--g),0 18px 50px rgba(107,69,19,.28);border-radius:26px}
-.act button,.foot button,.corner button,#topics button{position:relative;overflow:hidden;background:linear-gradient(100deg,#fffdf8,#f6e8cc 50%,#fffdf8);border:1.5px solid var(--g);border-radius:99px;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px rgba(201,154,59,.55),0 5px 16px rgba(107,69,19,.22);transition:transform .25s,box-shadow .25s}
-.act button::after,.foot button::after,.corner button::after,#topics button::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);transform:translateX(-110%);transition:transform .7s}
-.act button:hover::after,.foot button:hover::after,.corner button:hover::after,#topics button:hover::after{transform:translateX(110%)}
-.act button:hover,.foot button:hover,.corner button:hover,#topics button:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px var(--g),0 0 30px 6px rgba(255,214,120,.95)}
+.act button,.corner button,#topics button,#start button{position:relative;overflow:hidden;background:linear-gradient(100deg,#fffdf8,#f6e8cc 50%,#fffdf8);border:1.5px solid var(--g);border-radius:99px;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px rgba(201,154,59,.55),0 5px 16px rgba(107,69,19,.22);transition:transform .25s,box-shadow .25s}
+.act button::after,.corner button::after,#topics button::after,#start button::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);transform:translateX(-110%);transition:transform .7s}
+.act button:hover::after,.corner button:hover::after,#topics button:hover::after,#start button:hover::after{transform:translateX(110%)}
+.act button:hover,.corner button:hover,#topics button:hover,#start button:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px var(--g),0 0 30px 6px rgba(255,214,120,.95)}
 .act button:first-child{background:linear-gradient(160deg,#fbe7ae,#d8a94a 55%,#f7dc95)}
 .act{display:flex;flex-wrap:wrap;gap:14px}
-.act button,.foot button,.corner button{min-height:50px;padding:0 26px}
+.act button,.corner button{min-height:50px;padding:0 26px}
 /* always in reach, on every screen but the first */
 #goback{position:fixed;z-index:40;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;min-height:50px;padding:0 22px 0 16px;background:linear-gradient(160deg,#fbe7ae,#d8a94a 55%,#f7dc95);border:1.5px solid #a06f22;border-radius:99px;box-shadow:0 0 0 3px #fffdf8,0 6px 20px rgba(75,48,20,.4)}
 #goback:hover{box-shadow:0 0 0 3px #fffdf8,0 0 26px 6px rgba(255,214,120,.95)}
 #goback svg{width:24px;height:24px}
 
+/* home */
+#home{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:0 20px;padding:0 max(3vw,16px)}
+/* he stays where he is while the page scrolls */
+.guy{position:sticky;top:0;align-self:start;height:100vh;height:100svh;display:flex;align-items:flex-end;overflow:visible}
+.hero{position:relative;width:min(100%,calc((100vh - 6px)*.768));margin-inline:auto;aspect-ratio:1099/1431}
+.hero>*{position:absolute}
+.hero img{display:block;width:100%;height:auto}
+#prince{inset:0;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);}
+.say{position:absolute!important;right:0;top:5%;width:33%;padding:12px 10px;font-weight:700;font-size:clamp(17px,1.7vw,21px);line-height:1.25;text-align:center}
+.ask{margin-block:20px;padding:clamp(20px,2.6vw,38px);display:flex;flex-direction:column;gap:20px;z-index:2}
 /* the scene: he sits across the table. app.js (seat) works out the positions */
 #scene{height:100vh;height:100svh;min-height:520px;overflow:hidden;cursor:pointer}
-#scene.up{cursor:auto}
-#him{position:absolute;left:0;top:0;height:var(--full);aspect-ratio:1099/1431;transform-origin:0 0;transform:translate(var(--hx),var(--hy)) scale(var(--hs))}
-.live #him,.live .disc,.live #say{transition:transform 1.7s cubic-bezier(.6,0,.2,1)}
-#him>*{position:absolute}
-#prince{inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 57%,transparent 61%);mask:linear-gradient(#000 57%,transparent 61%)}
-.throne{left:17%;width:70%;top:-7%;height:66%;overflow:hidden;filter:drop-shadow(0 10px 26px rgba(107,69,19,.4))}
+#scene.pick{cursor:auto}
+#him{position:absolute;left:0;top:0;height:var(--full);aspect-ratio:930/800;transform-origin:0 0;transform:translate(var(--hx),var(--hy))}
+.live #him,.live .disc{transition:transform 2.4s cubic-bezier(.65,0,.2,1)}
+#gold{transition:transform 2.4s cubic-bezier(.65,0,.2,1)}
+[data-cam=face] #gold{transform:scale(1.25) translateY(7%)}
+[data-cam=table] #gold{transform:scale(1.5) translateY(-15%)}
+/* a slow push in while he speaks */
+.push{position:absolute;inset:0;transform-origin:54% 24%;animation:push 14s both ease-out}
+@keyframes push{to{transform:scale(1.07)}}
+.push>*{position:absolute}
+#bust{left:0;top:0;width:100%}
+.push .wings{left:-55%;width:210%;top:-42%}
+.push .halo{left:-8%;width:116%;top:-24%}
+.push .aura{inset:-10% -20% 0}
+.throne{left:10%;width:84%;top:-10%;height:106%;overflow:hidden;filter:drop-shadow(0 10px 26px rgba(107,69,19,.4))}
 .throne svg{width:100%}
 .halo{left:0;top:-3%;width:104%;aspect-ratio:1;opacity:.5}
 .disc{position:absolute;left:0;top:0;width:var(--d);height:var(--d);border-radius:50%;transform:translate(var(--cx),var(--cy)) translate(-50%,-50%) perspective(1600px) rotateX(var(--deg)) scale(var(--s))}
@@ -53,12 +72,18 @@ svg{display:block}
 .shade{background:radial-gradient(closest-side,rgba(75,48,20,.65) 82%,transparent);margin-top:56px}
 .cloth{position:absolute;inset:34%;opacity:.95}
 .up .cloth{filter:drop-shadow(0 0 10px #ffcf5e)}
-#say{position:absolute;left:0;top:0;width:320px;margin:0;padding:16px 20px;font:700 25px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-align:center;transform:translate(var(--sx),var(--sy));z-index:3}
-.corner{position:absolute;right:16px;top:16px;z-index:3}
-.foot{position:absolute;inset:auto 0 12px;z-index:3;display:grid;justify-items:center;gap:10px;pointer-events:none}
-.foot button{pointer-events:auto;font-size:23px!important;animation:beckon 1.8s infinite alternate ease-in-out}
-@keyframes beckon{to{box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px var(--g),0 0 30px 8px rgba(255,205,95,.95)}}
-.foot p{font-weight:700;font-size:18px;padding:1px 14px;border-radius:99px;background:rgba(255,251,244,.86)}
+#say{position:absolute;margin:0;padding:16px 22px;font:700 25px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-align:center;z-index:3;left:calc(50% + var(--d)/2 + 24px);top:44%;width:min(250px,calc(50% - var(--d)/2 - 44px));opacity:0;visibility:hidden}
+.pick #say{opacity:1;visibility:visible;transition:opacity .8s 1.7s}
+#speech{position:absolute;z-index:3;left:50%;bottom:22px;translate:-50% 0;width:min(680px,calc(100% - 36px));padding:20px 28px 18px;text-align:center;display:grid;gap:14px;justify-items:center;transition:opacity .5s,transform .8s}
+.up #speech{opacity:0;transform:translateY(60px);visibility:hidden;transition:opacity .5s,transform .8s,visibility 0s .8s}
+#words{font-weight:700;font-size:clamp(22px,2.1vw,27px);line-height:1.3;outline:0;text-wrap:balance}
+#words span{opacity:0;transition:opacity .35s}
+#words .on{opacity:1}
+#speech button{border:0;background:none;padding:4px 10px;color:var(--deep);font-size:19px}
+#speech.done button{animation:beckon 1.1s infinite alternate ease-in-out}
+@keyframes beckon{from{opacity:.45}}
+.corner{position:absolute;right:16px;top:16px;z-index:3;visibility:hidden}
+.pick .corner{visibility:visible}
 @keyframes spin{to{transform:rotate(360deg)}}
 .aura{inset:-6% -14% 20%;background:radial-gradient(closest-side,rgba(255,250,228,.98),rgba(255,226,150,.6) 50%,transparent)}
 @keyframes glow{from{opacity:.55}}
@@ -70,9 +95,11 @@ svg{display:block}
 
 /* what to ask the card about */
 #topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
-#topics button{display:flex;align-items:center;gap:12px;text-align:left;min-height:58px;padding:6px 16px 6px 12px;font-size:21px}
-#topics svg{width:36px;height:36px;flex:none}
-#topics .o{stroke-width:2;stroke:var(--deep)}
+#topics button,#start button{display:flex;align-items:center;gap:12px;text-align:left;min-height:58px;padding:6px 16px 6px 12px;font-size:21px}
+#topics svg,#start svg{width:36px;height:36px;flex:none}
+#topics .o,#start .o{stroke-width:2;stroke:var(--deep)}
+#start{display:grid;gap:13px}
+#start button{font-size:23px;min-height:66px}
 #topics [aria-pressed=true]{background:linear-gradient(160deg,#fbe7ae,#d8a94a 55%,#f7dc95)}
 #answer{display:grid;gap:12px}
 #answer.new{animation:arrive .9s}
@@ -138,7 +165,11 @@ select{font:700 20px "Cormorant Garamond",Georgia,serif;min-height:50px;padding:
 @media(max-width:760px){
 #read{grid-template-columns:minmax(0,1fr);padding-top:72px}
 .stage{min-height:0}
-#say{width:min(86vw,350px);padding:11px 16px;font-size:22px;transform:translate(calc(var(--cx) - 50%),80px)}
+#home{display:block;padding-block:16px}
+.guy{top:16px;height:auto;margin-bottom:-34px}.hero{width:100%}
+.ask{margin-block:0;padding-top:28px}
+#say{left:50%;translate:-50% 0;top:96px;width:min(86vw,350px);padding:14px 16px;font-size:23px}
+#speech{bottom:16px;padding:16px 18px 12px;gap:8px}
 #topics{grid-template-columns:minmax(0,1fr)}
 .card{width:min(56%,230px)}.stage .ring{width:104%}
 .act button{flex:1 1 auto}

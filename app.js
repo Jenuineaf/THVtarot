@@ -9,6 +9,7 @@ const TOPICS = [
   ['money', 'Money and fortune', 'What I foresee for your fortune', C(22,22,17,'g o')+S(22,22,9,'k')],
   ['friends', 'Friends and companions', 'What I foresee for your friendships', C(14,15,8,'g o')+C(30,15,8,'g o')+P('M4 38Q14 20 22 34Q30 20 40 38Z','g o')]
 ];
+const YEAR_ICON = P('M5 9H39V39H5Z','g o')+P('M5 18H39M14 4V11M30 4V11','sk')+S(22,28,7,'k');
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ROMAN = ['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
 
@@ -31,49 +32,105 @@ const backPic = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/200
 
 // ---------- the magic circle ----------
 const ring = `<svg viewBox="-200 -200 400 400" aria-hidden="true"><g fill="none" stroke="#c6912f" stroke-width="2">${[194,184,150,96].map(r=>`<circle r="${r}"/>`).join('')}${[0,30,60].map(a=>`<path transform="rotate(${a})" stroke-width="1.5" d="M0-150L130 75H-130ZM0 150L-130-75H130Z"/>`).join('')}${Array.from({length:72},(_,i)=>`<path transform="rotate(${i*5})" d="M0-184V${i%6?-177:-168}"/>`).join('')}<circle r="189" stroke="#fffaf1" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 11"/></g>${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30}) translate(0 -150)"><circle r="13" fill="#fffaf1" stroke="#c6912f" stroke-width="2"/>${S(0,0,10,'g',i%2?4:6,i%2?.3:.5)}</g>`).join('')}</svg>`;
-$('halo').innerHTML = ring;
-$('wings').innerHTML = WINGS;
+document.querySelectorAll('.halo').forEach(e => e.innerHTML = ring);
+document.querySelectorAll('.wings').forEach(e => e.innerHTML = WINGS);
 document.querySelector('.stage .ring').innerHTML = ring;
 const topicButton = (key, label, icon) => `<button data-t="${key}"><svg viewBox="-3 -3 50 50" aria-hidden="true">${icon}</svg>${label}</button>`;
 $('topics').innerHTML = TOPICS.map((t,i) => topicButton(i, t[1], t[3])).join('');
+$('start').innerHTML = topicButton('day', 'The day ahead', TOPICS[0][3]) + topicButton('year', 'The year ahead', YEAR_ICON);
 $('cloth').innerHTML = ring;
 // his throne
 $('throne').innerHTML = `<svg viewBox="0 0 400 620" aria-hidden="true"><path class="g" stroke="#8a5f1e" stroke-width="3" d="M52 620V210C52 120 110 92 150 74C170 64 186 44 200 12C214 44 230 64 250 74C290 92 348 120 348 210V620Z"/><path fill="#f7ead0" stroke="#a06f22" stroke-width="3" d="M80 620V214C80 146 126 122 160 106C178 98 192 86 200 72C208 86 222 98 240 106C274 122 320 146 320 214V620Z"/><path fill="none" stroke="#d4a243" stroke-width="2.5" d="M96 620V220C96 160 134 138 168 122C184 114 194 104 200 96C206 104 216 114 232 122C266 138 304 160 304 220V620"/>${[250,330,410,490].map(y => [125,200,275].map((x,i) => S(x, y+(i%2)*40, 12, 'g', 4, .35)).join('')).join('')}${[[52,196],[348,196]].map(([x,y]) => C(x,y,17,'g')+C(x,y,8,'w')).join('')}${S(200,16,30,'g',8,.5)}${C(200,16,9,'w')}</svg>`;
 
 // ---------- shared ----------
-// st: v = screen, t = topic, c = card number, r = reversed
-let st = {v:'home', t:-1, c:-1, r:false}, deal = [], timer;
+// st: v = screen, ask = 'day' or 'year', t = topic, c = card number, r = reversed
+let st = {v:'home', ask:'day', t:-1, c:-1, r:false}, deal = [], timer;
 // ---------- the table ----------
-// Where you are: across from him (home), or leaning over the table (table).
-// Everything is placed around one line, the far edge of the table, which crosses him at the belt.
-const TILT = 1600, BELT = .53;
-const seat = () => {
-  const up = st.v === 'table', scene = $('scene');
+// First you face him (talk). Then the camera sweeps down until there is only the table (over).
+const TILT = 1600, CHEST = .915;
+const seat = over => {
+  const scene = $('scene');
   if (scene.hidden) return;
   const W = scene.clientWidth, H = scene.clientHeight, slim = W < 760;
-  const d = Math.min(W*.98, H*.82);                                  // the table's real size
-  const s = up ? 1 : Math.min(W*2.4, H*1.9) / d, deg = up ? 38 : 74;  // sitting, it is closer and seen from the side
-  const r = d*s/2, a = deg*Math.PI/180, far = r*Math.cos(a)*TILT/(TILT + r*Math.sin(a)), near = r*Math.cos(a)*TILT/(TILT - r*Math.sin(a));
-  const line = up ? H - near - far - (slim ? Math.max(56, H*.08) : 46) : H*(slim ? .63 : .66);
-  const full = Math.min(H*1.13, W*1.53), h = up ? Math.min((line - (slim ? 110 : 4))/BELT, full) : full, w = h*1099/1431;
+  const d = Math.min(W*.98, H*.92);                                    // the table's real size
+  const s = over ? 1 : Math.min(W*2.4, H*2.1) / d, deg = over ? 6 : 75;
+  const r = d*s/2, a = deg*Math.PI/180, far = r*Math.cos(a)*TILT/(TILT + r*Math.sin(a));
+  const line = H*(slim ? .57 : .67);                                  // where the table crosses his waist
+  const full = Math.min((line - (slim ? 118 : 48))/CHEST, W*1.42), w = full*930/800;
   const set = (k, v) => scene.style.setProperty(k, v);
-  set('--d', d + 'px'); set('--cx', W/2 + 'px'); set('--cy', line + far + 'px'); set('--deg', deg + 'deg'); set('--s', s);
-  set('--full', full + 'px'); set('--hs', h/full); set('--hx', W/2 - w*.52 + 'px'); set('--hy', line + 4 - h*BELT + 'px');
-  set('--sx', Math.min(W/2 + w*(up ? .56 : .36), W - 340) + 'px'); set('--sy', up ? '84px' : H*.13 + 'px');
-  scene.classList.toggle('up', up);
-  $('say').textContent = up ? 'Choose the card that calls to you.' : 'At last, you are here. Sit with me, and choose your card.';
-  $('note').textContent = up ? 'All 78 cards await your hand.' : 'For reflection and fun';
-  $('sit').hidden = up; $('toyear').hidden = up; $('shuffle').hidden = !up;
-  $('spread').inert = !up;
+  set('--d', d + 'px'); set('--cx', W/2 + 'px'); set('--cy', (over ? H*(slim ? .53 : .5) : line + far) + 'px'); set('--deg', deg + 'deg'); set('--s', s);
+  set('--full', full + 'px'); set('--hx', W/2 - w*.495 + 'px'); set('--hy', (over ? -full*1.5 : line + 4 - full*CHEST) + 'px');
+  scene.classList.toggle('up', !!over);
+  scene.classList.toggle('pick', st.v === 'table');
+  document.body.dataset.cam = over ? 'table' : 'face';
+  $('spread').inert = st.v !== 'table';
+};
+
+// ---------- he speaks ----------
+const LINES = {
+  day: 'Ah, so it is this day you wish to know. Seventy-eight cards lie upon my table, and one of them is yours. Quiet your mind, then come and choose it.',
+  year: 'The whole year, then. How bold of you. Tell me the day you were born, and I shall find the card that rules your year. Come closer.'
+};
+const face = new Image(), lips = new Image(), pen = $('bust').getContext('2d');
+let mouth = 0, lids = 0, voice, wink;
+// talk.webp: four mouths (180 x 130) on top, two blinks (140 x 60) below
+const paintFace = () => {
+  if (!face.complete || !face.naturalWidth) return;
+  pen.clearRect(0,0,930,800);
+  pen.drawImage(face, 0, 0);
+  if (!lips.complete || !lips.naturalWidth) return;
+  const patch = (...p) => { pen.clearRect(p[4],p[5],p[6],p[7]); pen.drawImage(lips, ...p); };
+  if (lids) patch((lids-1)*140, 130, 140, 60, 445, 118, 140, 60);
+  if (mouth) patch(mouth*180, 0, 180, 130, 415, 175, 180, 130);
+};
+face.onload = lips.onload = paintFace;
+face.src = 'seated.webp'; lips.src = 'talk.webp';
+const hush = () => { clearTimeout(voice); clearTimeout(wink); mouth = lids = 0; paintFace(); };
+const blink = () => {
+  [[1,0],[2,45],[1,125],[0,170]].forEach(([l,t]) => setTimeout(() => { lids = l; paintFace(); }, t));
+  wink = setTimeout(blink, 2200 + Math.random()*2600);
+};
+const speak = text => {
+  hush();
+  $('words').innerHTML = text.split(' ').map(w => `<span>${w}</span>`).join(' ');
+  const words = [...$('words').children];
+  $('speech').classList.toggle('done', FX.still);
+  if (FX.still) return words.forEach(w => w.className = 'on');
+  wink = setTimeout(blink, 1500);
+  let i = 0;
+  const next = () => {
+    const w = words[i++];
+    if (!w) { $('speech').classList.add('done'); return; }
+    w.className = 'on';
+    // one open and close of the mouth for every syllable, roughly
+    const beats = Math.max(1, (w.textContent.match(/[aeiouy]+/gi) || []).length), shapes = [];
+    for (let b = 0; b < beats; b++) shapes.push(1, 2 + (Math.random() < .45), 1);
+    const pause = /[.!?]$/.test(w.textContent) ? 460 : /,$/.test(w.textContent) ? 230 : 40;
+    const move = () => {
+      mouth = shapes.shift() ?? 0; paintFace();
+      voice = mouth ? setTimeout(move, 62) : setTimeout(next, pause);
+    };
+    move();
+  };
+  voice = setTimeout(next, 900);
+};
+const talk = (ask, focus) => { st.ask = ask; show('talk', focus); speak(LINES[ask]); };
+// a tap sends the camera from his face down to the table
+const approach = () => {
+  if (st.ask === 'day') return table(true);
+  if ($('scene').classList.contains('up')) return;
+  if (FX.still) return year(true);
+  hush(); seat(true);
+  timer = setTimeout(() => year(true), 2300);
 };
 // each screen is a step in the browser's history, so the phone's own back button works too
-const DEPTH = {home:0, table:1, year:1, read:2};
+const DEPTH = {home:0, talk:1, table:2, year:2, read:3}, PATH = ['home','talk','table'];
 let depth = 0, canTrack = true;
 try { history.replaceState({v:'home'}, ''); } catch { canTrack = false; }
 const track = v => {
   const d = DEPTH[v];
   try {
-    if (canTrack && d > depth) for (let i = depth+1; i <= d; i++) history.pushState({v: i === d ? v : 'table'}, '');
+    if (canTrack && d > depth) for (let i = depth+1; i <= d; i++) history.pushState({v: i === d ? v : PATH[i]}, '');
     else if (canTrack && d < depth) history.go(d - depth);
   } catch { canTrack = false; }
   depth = d;
@@ -85,12 +142,15 @@ const show = (v, focus) => {
   st.v = v;
   $('goback').hidden = v === 'home';
   track(v);
-  $('scene').hidden = v !== 'home' && v !== 'table';
+  $('home').hidden = v !== 'home';
+  $('scene').hidden = v !== 'talk' && v !== 'table';
+  if (v !== 'talk') hush();
   $('read').hidden = v !== 'read';
   $('year').hidden = v !== 'year';
-  seat();
+  seat(v === 'table');
+  if ($('scene').hidden) document.body.dataset.cam = '';
   scrollTo(0,0);
-  if (focus) $({home:'say', table:'say', read:'name', year:'h-year'}[v]).focus({preventScroll:true});
+  if (focus) $({home:'h-home', talk:'words', table:'say', read:'name', year:'h-year'}[v]).focus({preventScroll:true});
 };
 // shuffle the deck; every card has a 50/50 chance of landing reversed
 const shuffled = without => {
@@ -205,9 +265,9 @@ $('topics').addEventListener('click', e => {
   $('answer').classList.remove('new'); void $('answer').offsetWidth; $('answer').classList.add('new');
   $('answer').scrollIntoView({block:'center', behavior: FX.still ? 'auto' : 'smooth'});
 });
-// sitting across from him, a tap anywhere brings you to the table
-$('scene').addEventListener('click', e => { if (st.v === 'home' && !e.target.closest('#toyear')) table(true); });
-for (const id of ['toyear','readyear']) $(id).addEventListener('click', () => year(true));
+$('start').addEventListener('click', e => { const b = e.target.closest('button'); if (b) talk(b.dataset.t, true); });
+$('scene').addEventListener('click', () => { if (st.v === 'talk') approach(); });
+$('readyear').addEventListener('click', () => talk('year', true));
 // the spell: the card flies to the middle, light spirals in, it spins open, then a flash of gold
 const cast = (c, from) => {
   const done = () => {
@@ -231,7 +291,7 @@ const cast = (c, from) => {
   timer = setTimeout(flash, 3000);
   el.addEventListener('click', () => { clearTimeout(timer); flash(); }, {once:true});
 };
-addEventListener('resize', seat);
+addEventListener('resize', () => seat(st.v === 'table'));
 fan.addEventListener('keydown', e => {
   const all = [...fan.children], n = all.length, i = all.indexOf(document.activeElement), to = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[e.key];
   if (i < 0 || to === undefined) return;
@@ -247,13 +307,13 @@ fan.addEventListener('click', e => {
 });
 $('shuffle').addEventListener('click', () => lay());
 $('again').addEventListener('click', () => lay(true));
-$('goback').addEventListener('click', () => st.v === 'read' ? table(true) : show('home', true));
+$('goback').addEventListener('click', () => st.v === 'read' ? table(true) : st.v === 'talk' ? show('home', true) : talk(st.ask, true));
 addEventListener('popstate', e => {
   const v = e.state?.v || 'home';
   if (DEPTH[v] === depth) return;   // our own step back
   depth = DEPTH[v];
   if ($('spell')) FX.end();
-  if (v === 'table') table(true); else if (v === 'year') year(true); else if (v === 'read' && st.c >= 0) read(true); else show('home', true);
+  if (v === 'talk') talk(st.ask, true); else if (v === 'table') table(true); else if (v === 'year') year(true); else if (v === 'read' && st.c >= 0) read(true); else show('home', true);
 });
 $('bday').addEventListener('submit', e => e.preventDefault());
 $('bday').addEventListener('change', () => {
@@ -279,11 +339,10 @@ $('redeal').addEventListener('click', () => { delete yr.deals[yr.y]; sel = -1; m
 // ---------- keep your place if the page updates while it is open ----------
 const start = s => {
   if (!s) return;
-  st = {v:'home', t: TOPICS[s.t] ? s.t : -1, c: CARDS[s.c] ? s.c : -1, r: !!s.r};
+  st = {v:'home', ask: s.ask === 'year' ? 'year' : 'day', t: TOPICS[s.t] ? s.t : -1, c: CARDS[s.c] ? s.c : -1, r: !!s.r};
   if (s.yr) { yr = s.yr; sel = s.sel; }
-  if (s.v === 'read' && st.c >= 0) read(); else if (s.v === 'table') table(); else if (s.v === 'year') year();
+  if (s.v === 'read' && st.c >= 0) read(); else if (s.v === 'table') table(); else if (s.v === 'talk') talk(st.ask); else if (s.v === 'year') year();
 };
-seat();
 deck();
 fan.className = 'dealt';
 requestAnimationFrame(() => requestAnimationFrame(() => $('scene').classList.add('live')));
