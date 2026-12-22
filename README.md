@@ -1,6 +1,6 @@
 # Tarot with your bestie
 
-Pick a topic, pick a card, and a handsome prince tells you what it means. Black, gold and white, castle included.
+Pick a topic, pick a card, and a handsome prince tells you what it means. Pearl, liquid gold and a lot of glitter.
 
 - **Daily readings:** your day, love, work and school, money, friendships
 - **Real tarot meanings:** all 22 major arcana, upright and reversed, with the original wording from A. E. Waite's Key to the Tarot (public domain, [Project Gutenberg 43548](https://www.gutenberg.org/ebooks/43548))
@@ -18,6 +18,8 @@ Open `index.html` in a browser. There is nothing to install.
 | `art.js` | The card pictures |
 | `app.js` | Shuffling, picking, the yearly maths |
 | `style.css` | Colours, fonts, layout |
-| `index.html` | The page and the prince |
+| `prince.js` | The prince and his wings |
+| `fx.js` | Liquid gold, glitter, feathers and light |
+| `index.html` | The page |
 
 Just for fun. Birthdays and monthly cards stay in your own browser.

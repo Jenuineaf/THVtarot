@@ -18,15 +18,23 @@ const ROMAN = ['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'
 const CORNERS = [[16,46,1,1],[204,46,-1,1],[16,281,1,-1],[204,281,-1,-1]].map(([x,y,a,b]) => T(`translate(${x} ${y}) scale(${a} ${b})`, P('M0 0H34Q30 10 18 10Q10 10 10 18Q10 30 0 34Z','g')+C(9,9,3,'k'))).join('');
 const front = n => {
   const name = CARDS[n].name;
-  return `<svg viewBox="0 0 220 340" role="img" aria-label="${name} card">${R(2,2,216,336,'g',10)}${R(8,8,204,324,'k',6)}<svg x="16" y="46" width="188" height="235" viewBox="0 0 200 250">${R(0,0,200,250,ART[n][0])}${ART[n][1]}</svg><path fill="none" stroke="#d8a42c" stroke-width="3" d="M14 14H206V326H14ZM16 46H204V281H16Z"/>${CORNERS}<g fill="#f7dd8c" font-family="Grenze Gotisch,Old English Text MT,serif" font-weight="700" text-anchor="middle"><text x="110" y="39" font-size="25">${ROMAN[n]}</text><text x="110" y="312" font-size="${name.length>15?24:29}">${name}</text></g></svg>`;
+  return `<svg viewBox="0 0 220 340" role="img" aria-label="${name} card">${R(2,2,216,336,'g',14)}${R(7,7,206,326,'w',10)}<svg x="16" y="46" width="188" height="235" viewBox="0 0 200 250">${R(0,0,200,250,ART[n][0])}${ART[n][1]}</svg><path fill="none" stroke="#b98a34" stroke-width="2" d="M13 13H207V327H13ZM16 46H204V281H16Z"/>${CORNERS}<g fill="#6b4513" font-family="Cinzel,Georgia,serif" font-weight="700" text-anchor="middle"><text x="110" y="37" font-size="20">${ROMAN[n]}</text><text x="110" y="310" font-size="${name.length>15?15.5:name.length>12?18:21}">${name}</text></g></svg>`;
 };
-const backArt = R(2,2,216,336,'g',10)+R(8,8,204,324,'k',6)+'<path fill="none" stroke="#d8a42c" stroke-width="3" d="M16 16H204V324H16Z"/>'
-  +S(110,170,92,'g',16,.62)+C(110,170,52,'k')+crown(110,158,1.05,'g')+P('M78 180H142V190H78Z','g')+S(110,204,8,'w',4,.35)
-  +[[110,48],[110,292]].map(([x,y])=>S(x,y,20,'g',4,.35)).join('')
-  +[[16,16,1,1],[204,16,-1,1],[16,324,1,-1],[204,324,-1,-1]].map(([x,y,a,b])=>T(`translate(${x} ${y}) scale(${a} ${b})`,P('M0 0H58Q52 16 32 16Q16 16 16 32Q16 52 0 58Z','g')+C(14,14,5,'k'))).join('');
+const backArt = R(2,2,216,336,'g',14)+R(7,7,206,326,'w',10)+'<path fill="none" stroke="#b98a34" stroke-width="2" d="M14 14H206V326H14Z"/>'
+  +S(110,170,94,'g',24,.7)+C(110,170,60,'w')+'<circle cx="110" cy="170" r="55" fill="none" stroke="#b98a34" stroke-width="2"/>'
+  +P('M62 170Q110 124 158 170Q110 216 62 170Z','g')+P('M72 170Q110 136 148 170Q110 204 72 170Z','w')+C(110,170,17,'g')+C(110,170,7,'k')+C(115,165,3,'w')
+  +[[110,50],[110,290]].map(([x,y])=>S(x,y,20,'g',4,.3)).join('')
+  +[[14,14,1,1],[206,14,-1,1],[14,326,1,-1],[206,326,-1,-1]].map(([x,y,a,b])=>T(`translate(${x} ${y}) scale(${a} ${b})`,'<path fill="none" stroke="#b98a34" stroke-width="2.6" stroke-linecap="round" d="M8 70C10 40 34 44 32 60C30 70 18 68 21 59M70 8C40 10 44 34 60 32C70 30 68 18 59 21M10 10C24 14 34 26 38 40"/>'+C(12,12,5,'g'))).join('');
 const back = `<svg viewBox="0 0 220 340" aria-hidden="true">${backArt}</svg>`;
 
-$('fan').innerHTML = [-34,-11,12,35].map(a => T(`rotate(${a} 318 462) translate(281 324) scale(.34)`, backArt)).join('');
+
+// ---------- the magic circle ----------
+const ring = `<svg viewBox="-200 -200 400 400" aria-hidden="true"><g fill="none" stroke="#c6912f" stroke-width="2">${[194,184,150,96].map(r=>`<circle r="${r}"/>`).join('')}${[0,30,60].map(a=>`<path transform="rotate(${a})" stroke-width="1.5" d="M0-150L130 75H-130ZM0 150L-130-75H130Z"/>`).join('')}${Array.from({length:72},(_,i)=>`<path transform="rotate(${i*5})" d="M0-184V${i%6?-177:-168}"/>`).join('')}<circle r="189" stroke="#fffaf1" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 11"/></g>${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30}) translate(0 -150)"><circle r="13" fill="#fffaf1" stroke="#c6912f" stroke-width="2"/>${S(0,0,10,'g',i%2?4:6,i%2?.3:.5)}</g>`).join('')}</svg>`;
+$('hero').innerHTML = `<div class="aura"></div><div class="halo">${ring}</div><div class="wings">${PRINCE.wings}</div><div class="prince">${PRINCE.body}</div><div class="lid">${PRINCE.lids}</div>` + [0,1,2].map(() => `<div class="orb">${back}</div>`).join('');
+document.querySelector('.stage .ring').innerHTML = ring;
+const calm = () => $('calm').textContent = FX.still ? 'Bring the magic back' : 'Pause the magic';
+calm();
+$('calm').addEventListener('click', () => { FX.toggle(); calm(); });
 const topicButton = (key, label, icon) => `<button data-t="${key}"><svg viewBox="-3 -3 50 50" aria-hidden="true">${icon}</svg>${label}</button>`;
 $('topics').innerHTML = TOPICS.map((t,i) => topicButton(i, t[1], t[3])).join('') + topicButton('year', 'My year', YEAR_ICON);
 
@@ -35,6 +43,8 @@ $('topics').innerHTML = TOPICS.map((t,i) => topicButton(i, t[1], t[3])).join('')
 let st = {v:'home', t:0, c:-1, r:false}, deal = [], timer;
 const show = (v, focus) => {
   clearTimeout(timer);
+  $('spell')?.remove();
+  if (v !== st.v) document.body.className = 'go';
   st.v = v;
   for (const id of ['home','table','read','year']) $(id).hidden = id !== v;
   scrollTo(0,0);
@@ -59,7 +69,7 @@ const lay = focus => {
 };
 const read = focus => {
   const s = side(st.c, st.r), t = TOPICS[st.t];
-  $('card').innerHTML = `<div class="${st.r?'rev':''}">${front(st.c)}</div><div class="back">${back}</div>`;
+  $('card').innerHTML = `<div class="${st.r?'rev':''}">${front(st.c)}</div>`;
   $('name').textContent = title(st.c, st.r);
   $('key').textContent = s.keywords;
   $('book').textContent = s.book;
@@ -139,13 +149,35 @@ $('topics').addEventListener('click', e => {
   st.t = +b.dataset.t;
   lay(true);
 });
+// the spell: the card flies to the middle, light spirals in, it spins open, then a flash of gold
+const cast = (c, from) => {
+  const done = () => {
+    clearTimeout(timer); FX.end();
+    $('spell')?.remove();
+    st.c = c.n; st.r = c.r; read(true);
+  };
+  if (FX.still) return done();
+  const el = document.createElement('div'), x = innerWidth/2, y = innerHeight/2;
+  el.id = 'spell';
+  el.style.setProperty('--fx', from.left + from.width/2 - x + 'px');
+  el.style.setProperty('--fy', from.top + from.height/2 - y + 'px');
+  el.innerHTML = `<div class="ring">${ring}</div><div class="ring b">${ring}</div><div class="hold"><div class="turn"><div class="${c.r?'rev':''}">${front(c.n)}</div><div class="back">${back}</div></div></div>`;
+  document.body.append(el);
+  FX.cast(x, y, 2.5);
+  const flash = () => {
+    FX.burst(x, y);
+    $('flash').className = ''; void $('flash').offsetWidth; $('flash').className = 'go';
+    timer = setTimeout(done, 360);
+  };
+  timer = setTimeout(flash, 3000);
+  el.addEventListener('click', () => { clearTimeout(timer); flash(); }, {once:true});
+};
 $('spread').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b || $('spread').className) return;
+  const box = b.getBoundingClientRect();
   $('spread').className = 'done';
-  b.classList.add('on');
-  const c = deal[+b.dataset.i];
-  timer = setTimeout(() => { st.c = c.n; st.r = c.r; read(true); }, 500);
+  cast(deal[+b.dataset.i], box);
 });
 $('shuffle').addEventListener('click', () => lay());
 $('again').addEventListener('click', () => lay(true));
@@ -161,8 +193,10 @@ $('months').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   sel = +b.dataset.i;
+  const fresh = !yr.deals[yr.y][sel].open;
   yr.deals[yr.y][sel].open = true;
   months(); save();
+  if (fresh) { $('months').children[sel].firstChild.classList.add('new'); const q = $('months').children[sel].getBoundingClientRect(); FX.burst(q.left + q.width/2, q.top + q.height/2); }
   $('months').children[sel].focus({preventScroll:true});
   $('mread').scrollIntoView({block:'nearest'});
 });
