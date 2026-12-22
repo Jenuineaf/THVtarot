@@ -1,4 +1,4 @@
-// All the magic: liquid gold behind the page, and glitter, feathers and ribbons of light in front of it.
+// All the magic: a still pearl and gold background, glitter and sparkles, and the card spell.
 const FX = (() => {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let still = calm;
@@ -35,7 +35,7 @@ const FX = (() => {
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
       const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
       const U = k => gl.getUniformLocation(pr, k), ur = U('r'), ut = U('t'), um = U('m');
-      paint = t => { gl.viewport(0, 0, bg.width, bg.height); gl.uniform2f(ur, bg.width, bg.height); gl.uniform1f(ut, t); gl.uniform1f(um, surge); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      paint = t => { gl.viewport(0, 0, bg.width, bg.height); gl.uniform2f(ur, bg.width, bg.height); gl.uniform1f(ut, t); gl.uniform1f(um, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     } else bg.hidden = true;
   } else bg.hidden = true;
 
@@ -43,7 +43,7 @@ const FX = (() => {
   // #air floats behind the text, #magic is on top for clicks and spells
   const layers = ['air','magic'].map(id => document.getElementById(id)), [air, top] = layers.map(l => l.getContext('2d'));
   let c = air, dirty = false;
-  let W, H, D, surge = 0, gap = false;
+  let W, H, D;
   const TAU = Math.PI * 2, R = (a, b) => a + Math.random() * (b - a);
   const sprite = (core, glow) => {
     const s = document.createElement('canvas'); s.width = s.height = 64;
@@ -55,22 +55,20 @@ const FX = (() => {
     x.fill(); return s;
   };
   const SP = [sprite('#fffdf4','#ffe7a3'), sprite('#e0a93a','#ffd97a'), sprite('#b9801f','#f3c35a')];
-  let dust = [], sparks = [], plumes = [];
+  let dust = [], sparks = [];
   const mote = () => ({x:R(0,W), y:R(0,H), s:R(5,20), k:Math.floor(R(0,3)), p:R(0,TAU), v:R(6,22), w:R(1.2,3)});
-  const plume = first => ({x:R(0,W), y:first ? R(0,H) : -60, s:R(24,52), a:R(0,TAU), p:R(0,TAU), v:R(18,38), g:Math.random() < .45});
   const size = () => {
     W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, 1.5);
     for (const l of layers) { l.width = W * D; l.height = H * D; }
     const q = Math.min(1, 440 / Math.max(W, H)); bg.width = W * q; bg.height = H * q;
-    dust = Array.from({length: W < 700 ? 45 : 95}, mote); plumes = Array.from({length: W < 700 ? 4 : 8}, () => plume(true));
-    if (still) once();
+    dust = Array.from({length: W < 700 ? 45 : 95}, mote);
+    if (still) once(); else paint(12);
   };
   const spark = (x, y, n, pow, s = 16) => { for (let i = 0; i < n && sparks.length < 520; i++) { const a = R(0,TAU), v = R(.15,1) * pow; sparks.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - pow*.12, s:R(4,s), k:Math.floor(R(0,3)), l:R(.5,1.5), t:0}); } };
 
-  // ribbons of light: two drift around the page, more spiral in during a spell
-  const ribbons = [0,1].map(i => ({pts:[], i}));
+  // ribbons of light, only during a spell
   let spell = null, embers = [];
-  const palm = [[],[],[]], prince = document.getElementById('prince');
+  const prince = document.getElementById('prince');
   const ribbon = (pts, w, a) => {
     for (const [col, k] of [['255,205,95', 3.4], ['255,246,214', 1]]) for (let i = 1; i < pts.length; i++) {
       const f = i / pts.length;
@@ -81,30 +79,9 @@ const FX = (() => {
 
   const draw = (T, dt) => {
     c = air; c.setTransform(D,0,0,D,0,0); c.clearRect(0,0,W,H); c.lineCap = 'round';
-    for (const f of plumes) {
-      f.y += f.v * dt; f.x += Math.sin(T * .8 + f.p) * 22 * dt; f.a += Math.cos(T * .7 + f.p) * .5 * dt;
-      if (f.y > H + 70) Object.assign(f, plume());
-      c.save(); c.translate(f.x, f.y); c.rotate(f.a); c.globalAlpha = .85;
-      c.fillStyle = f.g ? '#e2b557' : '#fffdf8'; c.strokeStyle = f.g ? '#9a6c22' : '#cdb284'; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(0,0); c.bezierCurveTo(f.s*.25,-f.s*.24,f.s*.8,-f.s*.24,f.s,0); c.bezierCurveTo(f.s*.8,f.s*.17,f.s*.3,f.s*.2,0,0); c.fill(); c.stroke();
-      c.beginPath(); c.moveTo(-f.s*.15,0); c.lineTo(f.s*.9,0); c.stroke(); c.restore();
-    }
-    for (const r of ribbons) {
-      if (gap) r.pts = [];
-      const u = T * .32 + r.i * 3.4;
-      r.pts.push([W*(.5+.56*Math.sin(u*1.3+r.i)), H*(.5+.46*Math.sin(u*1.9+1+r.i*2))]);
-      if (r.pts.length > 90) r.pts.shift();
-      ribbon(r.pts, 2.4, .7);
-    }
     // light pouring from the prince's hand and card
     if (prince.offsetParent) {
       const b = prince.getBoundingClientRect(), hx = b.left + b.width*.17, hy = b.top + b.height*.37;
-      for (const [i, r] of palm.entries()) {
-        if (gap) r.length = 0;
-        const a = T * (2.1 + i*.5) + i*2.1, q = b.width * (.13 + .07*Math.sin(T*.8 + i*2));
-        r.push([Math.cos(a)*q, Math.sin(a)*q*(i ? .5 : 1.1) - b.width*.02]); if (r.length > 50) r.shift();
-        c.save(); c.translate(hx, hy); ribbon(r, 2.8, .95); c.restore();
-      }
       if (embers.length < 60 && Math.random() < .6) {
         const tarot = Math.random() < .35;
         embers.push({x: tarot ? b.left + b.width*R(.83,.94) : hx + R(-.08,.08)*b.width, y: tarot ? b.top + b.height*R(.35,.46) : hy + R(-.04,.04)*b.height, vx:R(-16,16), v:R(18,52), s:R(5,13), k:Math.floor(R(0,3)), l:R(1.2,2.8), t:0});
@@ -136,10 +113,9 @@ const FX = (() => {
     }
     sparks = sparks.filter(s => (s.t += dt) < s.l);
     for (const s of sparks) { s.x += s.vx*dt; s.y += s.vy*dt; s.vx *= .975; s.vy = s.vy*.975 + 26*dt; const f = 1 - s.t/s.l; star(s.x, s.y, s.s*(.4+f*.6), s.k, f, s.t*2); }
-    surge *= .97;
   };
-  let raf, last = 0, tick = 0;
-  const loop = ms => { raf = requestAnimationFrame(loop); const T = ms/1000, dt = Math.min(.05, T - last); gap = T - last > .25; last = T; draw(T, dt); if (tick++ % 3 === 0) paint(T); };
+  let raf, last = 0;
+  const loop = ms => { raf = requestAnimationFrame(loop); const T = ms/1000, dt = Math.min(.05, T - last); last = T; draw(T, dt); };
   const once = () => { top.clearRect(0,0,W,H); c = air; paint(12); c.setTransform(D,0,0,D,0,0); c.clearRect(0,0,W,H); for (const d of dust) star(d.x, d.y, d.s*.7, d.k, .8, 0); };
   const run = () => { cancelAnimationFrame(raf); document.documentElement.classList.toggle('still', still); if (still) { sparks = []; spell = null; once(); } else raf = requestAnimationFrame(loop); };
   addEventListener('resize', size); size(); run();
@@ -150,8 +126,8 @@ const FX = (() => {
   return {
     get still() { return still; },
     toggle() { still = !still; try { localStorage.setItem('tarot-still', still ? '1' : '0'); } catch {} run(); },
-    cast(x, y, d) { if (!still) { spell = {x, y, d, t0:last, e:0, arms:[[],[],[],[],[]]}; surge = 1; } },
-    burst(x, y) { if (!still) { spark(x, y, 240, 760, 24); surge = 2; } },
+    cast(x, y, d) { if (!still) { spell = {x, y, d, t0:last, e:0, arms:[[],[],[],[],[]]}; } },
+    burst(x, y) { if (!still) { spark(x, y, 240, 760, 24); } },
     end() { spell = null; }
   };
 })();

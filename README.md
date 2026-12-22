@@ -20,7 +20,7 @@ Open `index.html` in a browser. There is nothing to install.
 | `style.css` | Colours, fonts, layout |
 | `prince.webp` | The prince |
 | `wings.js` | His wings |
-| `fx.js` | Liquid gold, glitter, feathers and light |
+| `fx.js` | The gold background, glitter and card spell |
 | `index.html` | The page |
 
 Just for fun. Birthdays and monthly cards stay in your own browser.

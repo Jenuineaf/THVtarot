@@ -17,7 +17,7 @@ const WINGS = (() => {
     return s;
   };
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="1350" height="1200"><defs><linearGradient id="fw"><stop offset="0" stop-color="#e9d6b0"/><stop offset=".4" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3e9d8"/></linearGradient>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -50 1300 900" width="1950" height="1350"><defs><linearGradient id="fw"><stop offset="0" stop-color="#e9d6b0"/><stop offset=".4" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3e9d8"/></linearGradient>
     <linearGradient id="fc2"><stop offset="0" stop-color="#c99b45"/><stop offset=".5" stop-color="#fbf0d8"/><stop offset="1" stop-color="#fffdf7"/></linearGradient>
     <linearGradient id="fg"><stop offset="0" stop-color="#8f6420"/><stop offset=".5" stop-color="#e3b34e"/><stop offset="1" stop-color="#fdeab0"/></linearGradient>
     <linearGradient id="au" x2="1" y2="1"><stop offset="0" stop-color="#fbe7ae"/><stop offset=".5" stop-color="#d4a243"/><stop offset="1" stop-color="#a06f22"/></linearGradient></defs><g transform="translate(330 540)">${wing()}</g><g transform="translate(570 540) scale(-1 1)">${wing()}</g></svg>`;
