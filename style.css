@@ -22,59 +22,70 @@ svg{display:block}
 .src{font-size:18px}
 .rev>svg{transform:rotate(180deg)}
 
-.panel,.bar,.card{position:relative;z-index:2}
+.panel,.card{position:relative;z-index:2}
 /* pearl plaques with a gilded edge, and light that sweeps across */
 .panel{background:var(--pearl);border:1px solid var(--g);box-shadow:0 0 0 5px rgba(255,251,244,.75),0 0 0 6px var(--g),0 18px 50px rgba(107,69,19,.28);border-radius:26px}
-.act button,.bar button,#topics button{position:relative;overflow:hidden;background:linear-gradient(100deg,#fffdf8,#f6e8cc 50%,#fffdf8);border:1.5px solid var(--g);border-radius:99px;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px rgba(201,154,59,.55),0 5px 16px rgba(107,69,19,.22);transition:transform .25s,box-shadow .25s}
-.act button::after,.bar button::after,#topics button::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);transform:translateX(-110%);transition:transform .7s}
-.act button:hover::after,.bar button:hover::after,#topics button:hover::after{transform:translateX(110%)}
-.act button:hover,.bar button:hover,#topics button:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px var(--g),0 0 30px 6px rgba(255,214,120,.95)}
+.act button,.foot button,.corner button,#topics button{position:relative;overflow:hidden;background:linear-gradient(100deg,#fffdf8,#f6e8cc 50%,#fffdf8);border:1.5px solid var(--g);border-radius:99px;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px rgba(201,154,59,.55),0 5px 16px rgba(107,69,19,.22);transition:transform .25s,box-shadow .25s}
+.act button::after,.foot button::after,.corner button::after,#topics button::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);transform:translateX(-110%);transition:transform .7s}
+.act button:hover::after,.foot button:hover::after,.corner button:hover::after,#topics button:hover::after{transform:translateX(110%)}
+.act button:hover,.foot button:hover,.corner button:hover,#topics button:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px var(--g),0 0 30px 6px rgba(255,214,120,.95)}
 .act button:first-child{background:linear-gradient(160deg,#fbe7ae,#d8a94a 55%,#f7dc95)}
 .act{display:flex;flex-wrap:wrap;gap:14px}
-.act button,.bar button{min-height:50px;padding:0 26px}
-.bar{width:100%;max-width:1100px;display:flex;justify-content:flex-end;gap:12px}
+.act button,.foot button,.corner button{min-height:50px;padding:0 26px}
 /* always in reach, on every screen but the first */
 #goback{position:fixed;z-index:40;left:max(16px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;min-height:50px;padding:0 22px 0 16px;background:linear-gradient(160deg,#fbe7ae,#d8a94a 55%,#f7dc95);border:1.5px solid #a06f22;border-radius:99px;box-shadow:0 0 0 3px #fffdf8,0 6px 20px rgba(75,48,20,.4)}
 #goback:hover{box-shadow:0 0 0 3px #fffdf8,0 0 26px 6px rgba(255,214,120,.95)}
 #goback svg{width:24px;height:24px}
 
-/* home */
-#home{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:0 20px;padding:0 max(3vw,16px)}
-/* he stays where he is while the page scrolls */
-.guy{position:sticky;top:0;align-self:start;height:100vh;height:100svh;display:flex;align-items:flex-end;overflow:visible}
-.hero{position:relative;width:min(100%,calc((100vh - 6px)*.768));margin-inline:auto;aspect-ratio:1099/1431}
-.hero>*{position:absolute}
-.hero img{display:block;width:100%;height:auto}
-#prince{inset:0;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);}
-.halo{left:0;top:3%;width:98%;aspect-ratio:1;opacity:.6}
+/* the scene: he sits across the table. app.js (seat) works out the positions */
+#scene{height:100vh;height:100svh;min-height:520px;overflow:hidden;cursor:pointer}
+#scene.up{cursor:auto}
+#him{position:absolute;left:0;top:0;height:var(--full);aspect-ratio:1099/1431;transform-origin:0 0;transform:translate(var(--hx),var(--hy)) scale(var(--hs))}
+.live #him,.live .disc,.live #say{transition:transform 1.7s cubic-bezier(.6,0,.2,1)}
+#him>*{position:absolute}
+#prince{inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(#000 57%,transparent 61%);mask:linear-gradient(#000 57%,transparent 61%)}
+.throne{left:17%;width:70%;top:-7%;height:66%;overflow:hidden;filter:drop-shadow(0 10px 26px rgba(107,69,19,.4))}
+.throne svg{width:100%}
+.halo{left:0;top:-3%;width:104%;aspect-ratio:1;opacity:.5}
+.disc{position:absolute;left:0;top:0;width:var(--d);height:var(--d);border-radius:50%;transform:translate(var(--cx),var(--cy)) translate(-50%,-50%) perspective(1600px) rotateX(var(--deg)) scale(var(--s))}
+#top{background:radial-gradient(closest-side,#fff6dd 0 28%,#ecd09a 34%,#dcb468 80%,#c99a45 95.4%,#8a5f1e 95.8% 96.4%,#fbe7ae 97% 98.6%,#a06f22);box-shadow:inset 0 0 30px rgba(107,69,19,.35)}
+.rim{background:linear-gradient(90deg,#7d5418,#e6bd62 22%,#fbe7ae 40%,#c6912f 60%,#f3d58b 80%,#7d5418);margin-top:max(14px,calc(var(--d)*.035))}
+.shade{background:radial-gradient(closest-side,rgba(75,48,20,.65) 82%,transparent);margin-top:56px}
+.cloth{position:absolute;inset:34%;opacity:.95}
+.up .cloth{filter:drop-shadow(0 0 10px #ffcf5e)}
+#say{position:absolute;left:0;top:0;width:320px;margin:0;padding:16px 20px;font:700 25px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-align:center;transform:translate(var(--sx),var(--sy));z-index:3}
+.corner{position:absolute;right:16px;top:16px;z-index:3}
+.foot{position:absolute;inset:auto 0 12px;z-index:3;display:grid;justify-items:center;gap:10px;pointer-events:none}
+.foot button{pointer-events:auto;font-size:23px!important;animation:beckon 1.8s infinite alternate ease-in-out}
+@keyframes beckon{to{box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px var(--g),0 0 30px 8px rgba(255,205,95,.95)}}
+.foot p{font-weight:700;font-size:18px;padding:1px 14px;border-radius:99px;background:rgba(255,251,244,.86)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .aura{inset:-6% -14% 20%;background:radial-gradient(closest-side,rgba(255,250,228,.98),rgba(255,226,150,.6) 50%,transparent)}
 @keyframes glow{from{opacity:.55}}
 .wings{left:-42%;width:182%;top:-16.4%}
+.wings img{display:block;width:100%;height:auto}
 .glow{width:44%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,240,180,.38),rgba(255,206,96,.24) 50%,transparent);animation:glow 4s infinite alternate ease-in-out}
 .hand{left:16%;top:37%}.tarot{left:88%;top:41%;width:36%;animation-delay:-1.1s}
 @keyframes bob{from{transform:translateY(9px)}to{transform:translateY(-13px)}}
-.say{position:absolute!important;right:0;top:5%;width:33%;padding:12px 10px;font-weight:700;font-size:clamp(17px,1.7vw,21px);line-height:1.25;text-align:center}
-.ask{margin-block:20px;padding:clamp(20px,2.6vw,38px);display:flex;flex-direction:column;gap:20px;z-index:2}
-#topics{display:grid;gap:13px}
-#topics button{display:flex;align-items:center;gap:14px;text-align:left;min-height:58px;padding:6px 20px 6px 14px;font-size:23px}
-#topics svg{width:38px;height:38px;flex:none}
-#topics .o{stroke-width:2;stroke:var(--deep)}
 
-/* pick a card */
-#table{padding:16px 16px 30px;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,30px);text-align:center}
-#table .panel{padding:20px 30px;max-width:640px}
-#table p{margin-top:8px;text-wrap:balance}
-#swipe{font-weight:700;margin:0!important}
-#spread{--w:clamp(96px,min(28vw,18vh),160px);position:relative;display:flex;align-self:stretch;margin:auto -16px;padding:44px calc(50% - var(--w)/2) 66px;overflow:auto hidden;scrollbar-color:var(--g) transparent;cursor:grab;user-select:none;-webkit-user-select:none}
-#spread:active{cursor:grabbing}
-#spread button{flex:none;width:var(--w);margin-right:calc(30px - var(--w));padding:0;border:0;background:none;border-radius:8%;transform:translateY(var(--y)) rotate(var(--r));transition:translate .25s,filter .25s,opacity .5s;filter:drop-shadow(-3px 5px 4px rgba(75,48,20,.35));animation:deal .7s backwards cubic-bezier(.2,1.05,.4,1);animation-delay:calc(var(--i)*22ms)}
-#spread button:last-child{margin-right:0}
-#spread button:hover,#spread button:focus-visible{translate:0 -34px;filter:drop-shadow(0 0 16px #ffcf5e)}
+/* what to ask the card about */
+#topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+#topics button{display:flex;align-items:center;gap:12px;text-align:left;min-height:58px;padding:6px 16px 6px 12px;font-size:21px}
+#topics svg{width:36px;height:36px;flex:none}
+#topics .o{stroke-width:2;stroke:var(--deep)}
+#topics [aria-pressed=true]{background:linear-gradient(160deg,#fbe7ae,#d8a94a 55%,#f7dc95)}
+#answer{display:grid;gap:12px}
+#answer.new{animation:arrive .9s}
+
+/* 78 cards in a circle, face down on the table */
+#spread{position:absolute;inset:0}
+#spread button{position:absolute;left:50%;top:50%;width:calc(var(--d)*.098);margin:calc(var(--d)*-.0757) 0 0 calc(var(--d)*-.049);padding:0;border:0;background:none;border-radius:9%;--out:0;transform:rotate(var(--a)) translateY(calc(var(--d)*(var(--r) + var(--out))*-1));transition:transform .25s,box-shadow .25s,opacity .5s;box-shadow:-1px 2px 4px rgba(75,48,20,.45);animation:deal .6s backwards cubic-bezier(.2,1.05,.4,1);animation-delay:calc(var(--i)*24ms)}
+#spread button:hover,#spread button:focus-visible{--out:.03;box-shadow:0 0 14px 5px #ffcf5e}
+#spread.dealt button{animation:none}
 #spread.done button{pointer-events:none;opacity:0}
 #spread img{display:block;width:100%;height:auto;pointer-events:none}
-#spread svg,.card svg,#spell svg{width:100%;height:auto}
-@keyframes deal{from{opacity:0;transform:translateY(-60px) rotate(0) scale(.7)}}
+.card svg,#spell svg{width:100%;height:auto}
+@keyframes deal{from{opacity:0;transform:rotate(calc(var(--a) - 120deg)) translateY(0) scale(.5)}}
 
 /* the spell */
 #spell{position:fixed;inset:0;z-index:50;display:grid;place-items:center;perspective:1300px;cursor:pointer;background:radial-gradient(circle,rgba(150,98,28,.82),rgba(46,28,10,.96) 75%);animation:dusk .6s backwards}
@@ -93,8 +104,9 @@ svg{display:block}
 @keyframes flash{0%{opacity:0}28%{opacity:1}100%{opacity:0}}
 
 /* reading */
-#read{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:24px;padding:26px max(3vw,16px)}
-.stage{position:relative;display:grid;place-items:center;padding:24px 0;align-self:center}
+#read{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;gap:24px;padding:26px max(3vw,16px)}
+.stage{position:relative;display:grid;place-items:center;padding:24px 0;min-height:calc(100svh - 52px)}
+@media(min-width:761px){.stage{position:sticky;top:26px}}
 .stage .ring{position:absolute;width:132%;opacity:.7}
 .card{width:min(74%,350px);filter:drop-shadow(0 0 34px #ffd978);animation:bob 4.6s infinite alternate ease-in-out}
 .text{padding:clamp(22px,3vw,42px);display:flex;flex-direction:column;gap:20px;z-index:1}
@@ -124,12 +136,10 @@ select{font:700 20px "Cormorant Garamond",Georgia,serif;min-height:50px;padding:
 #mread{display:grid;gap:8px;border-block:1px solid var(--g);padding-block:16px}
 
 @media(max-width:760px){
-#home,#read{grid-template-columns:minmax(0,1fr);align-content:start}
-#home{display:block;padding-block:16px}
-.guy{top:16px;height:auto;margin-bottom:-34px}.hero{width:100%}
-.ask{margin-block:0}
-#read{padding-top:72px}
-.ask{padding-top:28px}
+#read{grid-template-columns:minmax(0,1fr);padding-top:72px}
+.stage{min-height:0}
+#say{width:min(86vw,350px);padding:11px 16px;font-size:22px;transform:translate(calc(var(--cx) - 50%),80px)}
+#topics{grid-template-columns:minmax(0,1fr)}
 .card{width:min(56%,230px)}.stage .ring{width:104%}
 .act button{flex:1 1 auto}
 #ycard{grid-template-columns:minmax(0,1fr)}

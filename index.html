@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tarot with your prince</title>
-<meta name="claude:search" content="A tarot card app with all 78 illustrated cards, major and minor arcana. You choose a topic (your day, love, work and school, money or friendships), pick from a fan of the full face-down deck, and see its traditional upright or reversed meaning plus today's impact with a courtly prince as your reader. A yearly reading works out your year card and deals a card for each month. Royal fantasy look in pearl, ivory and liquid gold, with drifting glitter, magic circles and a winged prince in an ivory coat. Also: daily tarot pull, year ahead spread, fortune teller.">
+<meta name="claude:search" content="A tarot card app with all 78 illustrated cards, major and minor arcana. A courtly prince sits across the table from you. You pick from a circle of the full face-down deck, see the card's traditional upright or reversed meaning, then choose what to ask it about today: your day, love, work and school, money or friendships. A yearly reading works out your year card and deals a card for each month. Royal fantasy look in pearl, ivory and liquid gold, with drifting glitter, magic circles and a winged prince in an ivory coat. Also: daily tarot pull, year ahead spread, fortune teller.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -19,30 +19,25 @@
 <div id="flash"></div>
 <button id="goback" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4M11 5L4 12L11 19"/></svg>Go back</button>
 
-<main id="home" class="view">
-  <div class="guy">
-    <div class="hero">
-      <div class="aura"></div>
-      <div class="halo" id="halo"></div>
-      <div class="wings" id="wings"></div>
-      <img id="prince" src="prince.webp" width="1099" height="1431" alt="Your prince, a dark-haired prince in an embroidered ivory coat, reaching out a hand full of golden light and holding a glowing tarot card">
-      <div class="glow hand"></div>
-      <div class="glow tarot"></div>
-      <p class="say panel">At last, you are here. Tell me, what weighs upon your heart?</p>
-    </div>
+<main id="scene" class="view">
+  <div id="him">
+    <div class="aura"></div>
+    <div class="halo" id="halo"></div>
+    <div class="wings" id="wings"></div>
+    <div class="throne" id="throne"></div>
+    <img id="prince" src="prince.webp" width="1099" height="1431" alt="Your prince, a dark-haired prince in an embroidered ivory coat, seated across the table with his hand held out to you and a glowing tarot card in the other">
+    <div class="glow hand"></div>
+    <div class="glow tarot"></div>
   </div>
-  <div class="ask panel">
-    <h1 id="h-home" tabindex="-1">What shall the cards reveal?</h1>
-    <div id="topics"></div>
-    <p class="src" style="text-align:center">For reflection and fun</p>
+  <div class="disc shade"></div>
+  <div class="disc rim"></div>
+  <div class="disc" id="top">
+    <div class="cloth" id="cloth"></div>
+    <div id="spread" role="group" aria-label="The full deck, face down in a circle"></div>
   </div>
-</main>
-
-<main id="table" class="view" hidden>
-  <div class="bar"><button id="shuffle">Shuffle again</button></div>
-  <div class="panel"><h2 id="h-table" tabindex="-1">Draw your card</h2><p id="hint"></p></div>
-  <div id="spread" role="group" aria-label="The full deck, face down"></div>
-  <p id="swipe">Slide the fan. All 78 cards await your hand.</p>
+  <h1 id="say" class="panel" tabindex="-1"></h1>
+  <div class="corner"><button id="toyear">The year ahead</button><button id="shuffle">Shuffle again</button></div>
+  <div class="foot"><button id="sit">Tap to come to the table</button><p id="note"></p></div>
 </main>
 
 <main id="read" class="view" hidden>
@@ -50,9 +45,12 @@
   <div class="text panel">
     <div><h2 id="name" tabindex="-1"></h2><p id="key"></p></div>
     <div><h3 style="margin-bottom:8px">The original meaning</h3><p id="book" class="book"></p><p id="mean" style="margin-top:8px"></p></div>
-    <div><h3 id="about" style="margin-bottom:8px"></h3><p id="msg"></p></div>
-    <div><h3>My counsel for today</h3><p id="todo"></p></div>
-    <div class="act"><button id="again">Draw once more</button><button id="topic">Ask something else</button></div>
+    <div><h3>What part of your life shall I read it for?</h3><p style="margin-top:4px">Choose one, and I shall tell you what this card may mean for you today.</p><div id="topics"></div></div>
+    <div id="answer" aria-live="polite" hidden>
+      <h3 id="about"></h3><p id="msg"></p>
+      <h3>My counsel for today</h3><p id="todo"></p>
+    </div>
+    <div class="act"><button id="again">Draw another card</button><button id="readyear">The year ahead</button></div>
   </div>
 </main>
 

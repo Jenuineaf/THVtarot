@@ -1,6 +1,6 @@
 # Tarot with your prince
 
-Pick a topic, pick a card, and a handsome prince tells you what it means. Pearl, liquid gold and a lot of glitter.
+Sit across the table from a handsome prince, choose a card from the circle, and he tells you what it means. Then ask what it says about any part of your day. Pearl, liquid gold and a lot of glitter.
 
 - **Daily readings:** your day, love, work and school, money, friendships
 - **Real tarot meanings:** the full 78-card deck, upright and reversed, with the original wording from A. E. Waite's Key to the Tarot (public domain, [Project Gutenberg 43548](https://www.gutenberg.org/ebooks/43548))
@@ -17,7 +17,7 @@ Open `index.html` in a browser. There is nothing to install.
 | `cards.js` | Meanings and messages for the 22 major cards |
 | `minors.js` | Meanings and messages for wands, cups, swords and pentacles |
 | `art.js` | The card pictures |
-| `app.js` | Shuffling, picking, the yearly maths |
+| `app.js` | The table scene, shuffling, picking, the yearly maths |
 | `style.css` | Colours, fonts, layout |
 | `prince.webp` | The prince |
 | `wings.js` | His wings |
