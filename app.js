@@ -71,6 +71,19 @@ const LINES = {
   day: 'So, you wish to know what this day holds for you. Take a slow breath, and leave your worries at my door. The cards are ready, and one of them is waiting for you.',
   year: 'The whole year, then. How bold of you. Tell me the day you were born, and I shall find the card that rules your year. Come closer.'
 };
+// once he has read for you, he wishes you well on every screen you go back to
+const BYE = {
+  day: {
+    talk: 'Go well, my dear. May this day be gentle with you, and may good fortune walk at your side. My table is always here, should you wish to return.',
+    table: 'May this day be kind to you, my dear. Should you wish it, another card awaits.',
+    home: 'May your day be a kind one, my dear. I shall be here when you return.'
+  },
+  year: {
+    talk: 'There, your year has been read. May it bring you more joy than you dare to ask for, my dear. Come back whenever you wish. I shall be here.',
+    home: 'May your year be a golden one, my dear. I shall be here when you return.'
+  }
+};
+let bye = '';   // '', 'day' or 'year': what he has just read for you
 const face = new Image(), eyes = new Image(), pen = $('bust').getContext('2d');
 let lids = 0, voice, wink;
 // blink.webp: eyes half closed, then closed (140 x 60 each)
@@ -103,7 +116,7 @@ const speak = text => {
   };
   voice = setTimeout(next, 900);
 };
-const talk = (ask, focus) => { st.ask = ask; show('talk', focus); speak(LINES[ask]); };
+const talk = (ask, focus) => { st.ask = ask; show('talk', focus); speak(bye === ask ? BYE[ask].talk : LINES[ask]); };
 // a tap sends the camera from his face down to the table
 const approach = () => {
   if (st.ask === 'day') return table(true);
@@ -134,6 +147,8 @@ const show = (v, focus) => {
   $('home').hidden = v !== 'home';
   $('scene').hidden = v !== 'talk' && v !== 'table';
   if (v !== 'talk') hush();
+  if (v === 'home' && bye) document.querySelector('.say').textContent = BYE[bye].home;
+  $('say').textContent = bye === 'day' ? BYE.day.table : 'Choose the card that calls to you.';
   $('read').hidden = v !== 'read';
   $('year').hidden = v !== 'year';
   seat(v === 'table');
@@ -160,10 +175,11 @@ const deck = () => {
   fan.className = '';
   fan.innerHTML = deal.map((_,i) => { const [a, r] = place(i); return `<button data-i="${i}" tabindex="${i?-1:0}" aria-label="Face-down card ${i+1} of ${deal.length}" style="--a:${a.toFixed(2)}deg;--r:${r};--i:${i < OUT ? i : (i-OUT)*1.4}"><img src="${backPic}" alt="" draggable="false"></button>`; }).join('');
 };
-const lay = focus => { deck(); show('table', focus); };
+const lay = focus => { bye = ''; deck(); show('table', focus); };
 // back to the same cards you were choosing from
 const table = focus => { fan.className = 'dealt'; show('table', focus); };
 const read = focus => {
+  bye = 'day';
   const s = side(st.c, st.r);
   $('card').innerHTML = `<div class="${st.r?'rev':''}">${front(st.c)}</div>`;
   $('name').textContent = title(st.c, st.r);
@@ -231,6 +247,7 @@ const year = focus => {
   const ready = yr.m && yr.d;
   $('ycard').hidden = !ready;
   if (ready) {
+    bye = 'year';
     const {n, math} = yearCard(yr.m, yr.d, yr.y), c = CARDS[n];
     $('ypic').innerHTML = front(n);
     $('yname').textContent = `${c.name} ${/^The Lovers/.test(c.name) ? 'rule' : 'rules'} your ${yr.y}`;
@@ -255,9 +272,9 @@ $('topics').addEventListener('click', e => {
   $('answer').classList.remove('new'); void $('answer').offsetWidth; $('answer').classList.add('new');
   $('answer').scrollIntoView({block:'center', behavior: FX.still ? 'auto' : 'smooth'});
 });
-$('start').addEventListener('click', e => { const b = e.target.closest('button'); if (b) talk(b.dataset.t, true); });
+$('start').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { bye = ''; talk(b.dataset.t, true); } });
 $('scene').addEventListener('click', () => { if (st.v === 'talk') approach(); });
-$('readyear').addEventListener('click', () => talk('year', true));
+$('readyear').addEventListener('click', () => { bye = ''; talk('year', true); });
 // the spell: the card flies to the middle, light spirals in, it spins open, then a flash of gold
 const cast = (c, from) => {
   const done = () => {
