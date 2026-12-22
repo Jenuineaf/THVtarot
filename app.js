@@ -3,11 +3,11 @@ const $ = id => document.getElementById(id);
 
 // ---------- topics: [key in cards.js, button, impact heading, icon, hint] ----------
 const TOPICS = [
-  ['day', 'My day', "Today's impact on your day", S(22,22,21,'g o',10,.7), 'Think about your day for a sec, then go with whichever one is staring at you.'],
-  ['love', 'Love', "Today's impact on your love life", heart(22,21,.44,'g o'), 'Think about them. Yes, that one. Now pick.'],
-  ['work', 'Work and school', "Today's impact on work and school", P('M5 15H39V37H5ZM15 15V7H29V15','g o'), 'Think about the thing you should be doing right now. Pick a card instead.'],
-  ['money', 'Money', "Today's impact on your money", C(22,22,17,'g o')+S(22,22,9,'k'), 'Think about your bank account. Breathe. Pick a card.'],
-  ['friends', 'Friendships', "Today's impact on your friendships", C(14,15,8,'g o')+C(30,15,8,'g o')+P('M4 38Q14 20 22 34Q30 20 40 38Z','g o'), 'Think about your people, me included obviously. Then pick.']
+  ['day', 'The day ahead', 'What I foresee for your day', S(22,22,21,'g o',10,.7), 'Hold the day ahead in your mind, then let your hand find its card.'],
+  ['love', 'Matters of the heart', 'What I foresee for your heart', heart(22,21,.44,'g o'), 'Think of the one who holds your heart, or the one you still await. Then choose.'],
+  ['work', 'Work and studies', 'What I foresee for your work and studies', P('M5 15H39V37H5ZM15 15V7H29V15','g o'), 'Think of the task before you. Even the finest crown is earned by patient work. Then choose.'],
+  ['money', 'Money and fortune', 'What I foresee for your fortune', C(22,22,17,'g o')+S(22,22,9,'k'), 'Think of your fortunes, great or small. Take a slow breath, and choose.'],
+  ['friends', 'Friends and companions', 'What I foresee for your friendships', C(14,15,8,'g o')+C(30,15,8,'g o')+P('M4 38Q14 20 22 34Q30 20 40 38Z','g o'), 'Think of those who stand beside you. I count myself among them. Then choose.']
 ];
 const YEAR_ICON = P('M5 9H39V39H5Z','g o')+P('M5 18H39M14 4V11M30 4V11','sk')+S(22,28,7,'k');
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -18,7 +18,7 @@ const ROMAN = ['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'
 const CORNERS = [[16,46,1,1],[204,46,-1,1],[16,281,1,-1],[204,281,-1,-1]].map(([x,y,a,b]) => T(`translate(${x} ${y}) scale(${a} ${b})`, P('M0 0H34Q30 10 18 10Q10 10 10 18Q10 30 0 34Z','g')+C(9,9,3,'k'))).join('');
 const front = n => {
   const name = CARDS[n].name;
-  return `<svg viewBox="0 0 220 340" role="img" aria-label="${name} card">${R(2,2,216,336,'g',14)}${R(7,7,206,326,'w',10)}<svg x="16" y="46" width="188" height="235" viewBox="0 0 200 250">${R(0,0,200,250,ART[n][0])}${ART[n][1]}</svg><path fill="none" stroke="#b98a34" stroke-width="2" d="M13 13H207V327H13ZM16 46H204V281H16Z"/>${CORNERS}<g fill="#6b4513" font-family="Cinzel,Georgia,serif" font-weight="700" text-anchor="middle"><text x="110" y="37" font-size="20">${ROMAN[n]}</text><text x="110" y="310" font-size="${name.length>15?15.5:name.length>12?18:21}">${name}</text></g></svg>`;
+  return `<svg viewBox="0 0 220 340" role="img" aria-label="${name} card">${R(2,2,216,336,'g',14)}${R(7,7,206,326,'w',10)}<svg x="16" y="46" width="188" height="235" viewBox="0 0 200 250">${R(0,0,200,250,ART[n][0])}${ART[n][1]}</svg><path fill="none" stroke="#b98a34" stroke-width="2" d="M13 13H207V327H13ZM16 46H204V281H16Z"/>${CORNERS}<g fill="#6b4513" font-family="Cinzel,Georgia,serif" font-weight="700" text-anchor="middle"><text x="110" y="37" font-size="20">${n < 22 ? ROMAN[n] : (n-22)%14 < 10 ? ROMAN[(n-22)%14+1] : '\u2726'}</text><text x="110" y="310" font-size="${name.length>17&&n>21?14:name.length>15?15.5:name.length>12?18:21}">${name}</text></g></svg>`;
 };
 const backArt = R(2,2,216,336,'g',14)+R(7,7,206,326,'w',10)+'<path fill="none" stroke="#b98a34" stroke-width="2" d="M14 14H206V326H14Z"/>'
   +S(110,170,94,'g',24,.7)+C(110,170,60,'w')+'<circle cx="110" cy="170" r="55" fill="none" stroke="#b98a34" stroke-width="2"/>'
@@ -26,6 +26,8 @@ const backArt = R(2,2,216,336,'g',14)+R(7,7,206,326,'w',10)+'<path fill="none" s
   +[[110,50],[110,290]].map(([x,y])=>S(x,y,20,'g',4,.3)).join('')
   +[[14,14,1,1],[206,14,-1,1],[14,326,1,-1],[206,326,-1,-1]].map(([x,y,a,b])=>T(`translate(${x} ${y}) scale(${a} ${b})`,'<path fill="none" stroke="#b98a34" stroke-width="2.6" stroke-linecap="round" d="M8 70C10 40 34 44 32 60C30 70 18 68 21 59M70 8C40 10 44 34 60 32C70 30 68 18 59 21M10 10C24 14 34 26 38 40"/>'+C(12,12,5,'g'))).join('');
 const back = `<svg viewBox="0 0 220 340" aria-hidden="true">${backArt}</svg>`;
+// the fan shows the back 78 times, so there it is one shared picture
+const backPic = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 340" width="440" height="680"><defs><linearGradient id="au" x2="1" y2="1"><stop offset="0" stop-color="#fbe7ae"/><stop offset=".5" stop-color="#d4a243"/><stop offset="1" stop-color="#a06f22"/></linearGradient></defs><style>.g{fill:url(#au)}.w{fill:#fffaf1}.k{fill:#4b3014}</style>${backArt}</svg>`], {type:'image/svg+xml'}));
 
 
 // ---------- the magic circle ----------
@@ -33,11 +35,8 @@ const ring = `<svg viewBox="-200 -200 400 400" aria-hidden="true"><g fill="none"
 $('halo').innerHTML = ring;
 $('wings').innerHTML = WINGS;
 document.querySelector('.stage .ring').innerHTML = ring;
-const calm = () => $('calm').textContent = FX.still ? 'Bring the magic back' : 'Pause the magic';
-calm();
-$('calm').addEventListener('click', () => { FX.toggle(); calm(); });
 const topicButton = (key, label, icon) => `<button data-t="${key}"><svg viewBox="-3 -3 50 50" aria-hidden="true">${icon}</svg>${label}</button>`;
-$('topics').innerHTML = TOPICS.map((t,i) => topicButton(i, t[1], t[3])).join('') + topicButton('year', 'My year', YEAR_ICON);
+$('topics').innerHTML = TOPICS.map((t,i) => topicButton(i, t[1], t[3])).join('') + topicButton('year', 'The year ahead', YEAR_ICON);
 
 // ---------- shared ----------
 // st: v = screen, t = topic, c = card number, r = reversed
@@ -61,12 +60,24 @@ const side = (n, r) => CARDS[n][r ? 'reversed' : 'upright'];
 const title = (n, r) => CARDS[n].name + (r ? ', reversed' : '');
 
 // ---------- daily reading ----------
+const fan = $('spread');
+// bend the row into an arc around whatever is in the middle of the screen
+const bend = () => {
+  const w = fan.clientWidth, mid = fan.scrollLeft + w/2, half = Math.max(w/2, 300);
+  for (const b of fan.children) {
+    const q = Math.max(-1.3, Math.min(1.3, (b.offsetLeft + b.offsetWidth/2 - mid) / half));
+    b.style.setProperty('--r', (q*13).toFixed(2) + 'deg');
+    b.style.setProperty('--y', (q*q*46).toFixed(1) + 'px');
+  }
+};
 const lay = focus => {
-  deal = shuffled(st.c).slice(0,7);
+  deal = shuffled(-1);
   $('hint').textContent = TOPICS[st.t][4];
-  $('spread').className = '';
-  $('spread').innerHTML = deal.map((_,i) => `<button data-i="${i}" aria-label="Face-down card ${i+1} of 7" style="--i:${i};--r:${(i-3)*2.5}deg;--y:${Math.abs(i-3)*4}px">${back}</button>`).join('');
+  fan.className = '';
+  fan.innerHTML = deal.map((_,i) => `<button data-i="${i}" tabindex="${i===39?0:-1}" aria-label="Face-down card ${i+1} of ${deal.length}" style="--i:${Math.abs(i-39)}"><img src="${backPic}" alt="" draggable="false"></button>`).join('');
   show('table', focus);
+  fan.scrollLeft = (fan.scrollWidth - fan.clientWidth) / 2;
+  bend();
 };
 const read = focus => {
   const s = side(st.c, st.r), t = TOPICS[st.t];
@@ -115,7 +126,7 @@ const months = () => {
     h.textContent = `${MONTHS[sel]} ${yr.y}: ${title(c.n, c.r)}`;
     k.textContent = s.keywords;
     m.textContent = s.meaning;
-    b.textContent = 'Original meaning: ' + s.book;
+    b.textContent = 'In the words of my old book: ' + s.book;
   }
 };
 const year = focus => {
@@ -129,11 +140,11 @@ const year = focus => {
   if (ready) {
     const {n, math} = yearCard(yr.m, yr.d, yr.y), c = CARDS[n];
     $('ypic').innerHTML = front(n);
-    $('yname').textContent = `${c.name} is your ${yr.y} card`;
+    $('yname').textContent = `${c.name} ${/^The Lovers/.test(c.name) ? 'rule' : 'rules'} your ${yr.y}`;
     $('ymsg').textContent = c.year;
     $('ybook').textContent = c.upright.book;
     $('ymean').textContent = c.upright.meaning;
-    $('ymath').textContent = `How it's worked out: ${math}${n ? '' : ' (22 is The Fool)'}. Tarot readers add your birth month, birth day and the digits of the year. Some reduce the total a little differently.`;
+    $('ymath').textContent = `How I found it: ${math}${n ? '' : ' (22 is The Fool)'}. We readers add the month and day of your birth to the digits of the year. Some of us reduce the sum a little differently.`;
   }
   months();
   save();
@@ -173,11 +184,32 @@ const cast = (c, from) => {
   timer = setTimeout(flash, 3000);
   el.addEventListener('click', () => { clearTimeout(timer); flash(); }, {once:true});
 };
-$('spread').addEventListener('click', e => {
+fan.addEventListener('scroll', bend, {passive:true});
+addEventListener('resize', bend);
+// mouse: the wheel or a drag slides the fan. Touch already swipes by itself.
+let drag = null, moved = false;
+fan.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { fan.scrollLeft += e.deltaY; e.preventDefault(); } }, {passive:false});
+fan.addEventListener('pointerdown', e => { moved = false; if (e.pointerType === 'mouse' && e.button === 0) drag = {x:e.clientX, s:fan.scrollLeft}; });
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (Math.abs(e.clientX - drag.x) > 6) moved = true;
+  if (moved) fan.scrollLeft = drag.s - (e.clientX - drag.x);
+});
+addEventListener('pointerup', () => drag = null);
+addEventListener('pointercancel', () => drag = null);
+fan.addEventListener('keydown', e => {
+  const all = [...fan.children], i = all.indexOf(document.activeElement), to = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:all.length-1}[e.key];
+  if (i < 0 || !all[to]) return;
+  e.preventDefault();
+  all[i].tabIndex = -1; all[to].tabIndex = 0;
+  all[to].focus({preventScroll:true});
+  fan.scrollLeft = all[to].offsetLeft + all[to].offsetWidth/2 - fan.clientWidth/2;
+});
+fan.addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b || $('spread').className) return;
+  if (!b || fan.className || moved) return;
   const box = b.getBoundingClientRect();
-  $('spread').className = 'done';
+  fan.className = 'done';
   cast(deal[+b.dataset.i], box);
 });
 $('shuffle').addEventListener('click', () => lay());

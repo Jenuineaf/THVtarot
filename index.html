@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tarot with your bestie</title>
-<meta name="claude:search" content="A tarot card app with illustrated major arcana. You choose a topic (your day, love, work and school, money or friendships), pick a face-down card, and see its traditional upright or reversed meaning plus today's impact in the voice of a funny male best friend. A yearly reading works out your year card and deals a card for each month. Royal fantasy look in pearl, ivory and liquid gold, with drifting glitter, magic circles and a winged prince in an ivory coat. Also: daily tarot pull, year ahead spread, fortune teller.">
+<meta name="claude:search" content="A tarot card app with all 78 illustrated cards, major and minor arcana. You choose a topic (your day, love, work and school, money or friendships), pick from a fan of the full face-down deck, and see its traditional upright or reversed meaning plus today's impact with a courtly prince as your reader. A yearly reading works out your year card and deals a card for each month. Royal fantasy look in pearl, ivory and liquid gold, with drifting glitter, magic circles and a winged prince in an ivory coat. Also: daily tarot pull, year ahead spread, fortune teller.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -24,75 +24,69 @@
       <div class="aura"></div>
       <div class="halo" id="halo"></div>
       <div class="wings" id="wings"></div>
-      <img id="prince" src="prince.webp" width="1099" height="1431" alt="Your bestie, a dark-haired prince in an embroidered ivory coat, reaching out a hand full of golden light and holding a glowing tarot card">
+      <img id="prince" src="prince.webp" width="1099" height="1431" alt="Your prince, a dark-haired prince in an embroidered ivory coat, reaching out a hand full of golden light and holding a glowing tarot card">
       <div class="glow hand"></div>
       <div class="glow tarot"></div>
-      <p class="say panel">You made it. So, what are we being nosy about?</p>
+      <p class="say panel">At last, you are here. Tell me, what weighs upon your heart?</p>
     </div>
   </div>
   <div class="ask panel">
-    <h1 id="h-home" tabindex="-1">What are we reading today?</h1>
+    <h1 id="h-home" tabindex="-1">What shall the cards reveal?</h1>
     <div id="topics"></div>
-    <details>
-      <summary>How real tarot works</summary>
-      <p>A full tarot deck has 78 cards: 22 major arcana for life's big themes and 56 minor arcana for everyday details. This app reads with the 22 majors.</p>
-      <p>The reader shuffles while you think of a question, then you draw a card. If it lands upside down, it's "reversed" and gets a different meaning. Every shuffle here can flip cards too.</p>
-      <p>Tarot began as a card game in 15th-century Italy, and fortune-telling came about three centuries later. The original meanings shown here are from A. E. Waite, who created the famous Rider-Waite deck with artist Pamela Colman Smith in 1909.</p>
-      <p>Tarot can't prove what will happen. People use it to think about their life from a new angle, so take the message that helps and leave the rest.</p>
-    </details>
-    <button id="calm"></button>
   </div>
 </main>
 
 <main id="table" class="view" hidden>
-  <div class="bar"><button id="back">Change topic</button><button id="shuffle">Shuffle</button></div>
-  <div class="panel"><h2 id="h-table" tabindex="-1">Pick your card</h2><p id="hint"></p></div>
-  <div id="spread"></div>
+  <div class="bar"><button id="back">Ask anew</button><button id="shuffle">Shuffle again</button></div>
+  <div class="panel"><h2 id="h-table" tabindex="-1">Draw your card</h2><p id="hint"></p></div>
+  <div id="spread" role="group" aria-label="The full deck, face down"></div>
+  <p id="swipe">Slide the fan. All 78 cards await your hand.</p>
 </main>
 
 <main id="read" class="view" hidden>
   <div class="stage"><div class="ring"></div><div class="card" id="card"></div></div>
   <div class="text panel">
     <div><h2 id="name" tabindex="-1"></h2><p id="key"></p></div>
-    <div><h3 style="margin-bottom:8px">Original meaning</h3><p id="book" class="book"></p><p class="src">A. E. Waite's Key to the Tarot, early 1900s. Old books were dramatic, so here it is in normal words:</p><p id="mean" style="margin-top:8px"></p></div>
+    <div><h3 style="margin-bottom:8px">The original meaning</h3><p id="book" class="book"></p><p id="mean" style="margin-top:8px"></p></div>
     <div><h3 id="about" style="margin-bottom:8px"></h3><p id="msg"></p></div>
-    <div><h3>Do this today</h3><p id="todo"></p></div>
-    <div class="act"><button id="again">Pull another card</button><button id="topic">Change topic</button></div>
+    <div><h3>My counsel for today</h3><p id="todo"></p></div>
+    <div class="act"><button id="again">Draw once more</button><button id="topic">Ask anew</button></div>
   </div>
 </main>
 
 <main id="year" class="view" hidden>
-  <div class="bar"><button id="yback">Change topic</button></div>
+  <div class="bar"><button id="yback">Ask anew</button></div>
   <div class="panel">
-    <h2 id="h-year" tabindex="-1">Your year in cards</h2>
-    <p style="margin-top:8px">Your birthday picks the card that sets the theme for your year.</p>
+    <h2 id="h-year" tabindex="-1">Let us read your year</h2>
+    <p style="margin-top:8px">Tell me the day you were born, and I shall show you the card that rules your year.</p>
     <form id="bday">
-      <label>Birth month<select id="bm"></select></label>
-      <label>Birth day<select id="bd"></select></label>
-      <label>Year to read<select id="by"></select></label>
+      <label>Month of your birth<select id="bm"></select></label>
+      <label>Day of your birth<select id="bd"></select></label>
+      <label>The year to read<select id="by"></select></label>
     </form>
     <div id="ycard" hidden>
       <div class="pic" id="ypic"></div>
       <div class="words">
         <h2 id="yname"></h2>
         <p class="bubble" id="ymsg"></p>
-        <div><h3>Original meaning</h3><p id="ybook"></p></div>
-        <div><h3>In normal words</h3><p id="ymean"></p></div>
+        <div><h3>The original meaning</h3><p id="ybook"></p></div>
+        <div><h3>In plainer words</h3><p id="ymean"></p></div>
         <p class="src" id="ymath"></p>
       </div>
     </div>
   </div>
   <div class="panel">
-    <h2>Month by month</h2>
-    <p style="margin-top:8px">One shuffled card for each month. Tap to flip. They stay saved in this browser.</p>
+    <h2>The months that await you</h2>
+    <p style="margin-top:8px">One card awaits you for each month. Touch a card to turn it. I shall keep them safe for you in this browser.</p>
     <div id="months"></div>
     <div id="mread" aria-live="polite"></div>
-    <div class="act" style="margin-top:22px"><button id="flipall">Flip them all</button><button id="redeal">Deal new months</button></div>
+    <div class="act" style="margin-top:22px"><button id="flipall">Reveal them all</button><button id="redeal">Deal the months anew</button></div>
   </div>
 </main>
 
 <script src="art.js"></script>
 <script src="cards.js"></script>
+<script src="minors.js"></script>
 <script src="wings.js"></script>
 <script src="fx.js"></script>
 <script src="app.js"></script>

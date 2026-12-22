@@ -1,8 +1,7 @@
 // All the magic: a still pearl and gold background, glitter and sparkles, and the card spell.
 const FX = (() => {
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let still = calm;
-  try { still = calm || localStorage.getItem('tarot-still') === '1'; } catch {}
+  // people who ask their device for less motion get a still page
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   // ---------- liquid gold and pearl (WebGL). Without WebGL the CSS background shows instead ----------
   const bg = document.getElementById('gold'), gl = bg.getContext('webgl', {antialias:false, alpha:false});
@@ -124,8 +123,7 @@ const FX = (() => {
   addEventListener('pointermove', e => { if (still || Math.hypot(e.clientX-lx, e.clientY-ly) < 16) return; lx = e.clientX; ly = e.clientY; spark(lx, ly, 2, 34, 11); }, {passive:true});
   addEventListener('pointerdown', e => { if (!still) spark(e.clientX, e.clientY, 22, 190); }, {passive:true});
   return {
-    get still() { return still; },
-    toggle() { still = !still; try { localStorage.setItem('tarot-still', still ? '1' : '0'); } catch {} run(); },
+    still,
     cast(x, y, d) { if (!still) { spell = {x, y, d, t0:last, e:0, arms:[[],[],[],[],[]]}; } },
     burst(x, y) { if (!still) { spark(x, y, 240, 760, 24); } },
     end() { spell = null; }
