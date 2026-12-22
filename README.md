@@ -1,0 +1,23 @@
+# Tarot with your bestie
+
+Pick a topic, pick a card, and a handsome prince tells you what it means. Black, gold and white, castle included.
+
+- **Daily readings:** your day, love, work and school, money, friendships
+- **Real tarot meanings:** all 22 major arcana, upright and reversed, with the original wording from A. E. Waite's Key to the Tarot (public domain, [Project Gutenberg 43548](https://www.gutenberg.org/ebooks/43548))
+- **Yearly reading:** your year card, worked out from your birthday, plus a card for each month
+
+## Run it
+
+Open `index.html` in a browser. There is nothing to install.
+
+## Change it
+
+| File | What's in it |
+|---|---|
+| `cards.js` | Every meaning and message |
+| `art.js` | The card pictures |
+| `app.js` | Shuffling, picking, the yearly maths |
+| `style.css` | Colours, fonts, layout |
+| `index.html` | The page and the prince |
+
+Just for fun. Birthdays and monthly cards stay in your own browser.

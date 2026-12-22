@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tarot with your bestie</title>
+<meta name="claude:search" content="A tarot card app with illustrated major arcana. You choose a topic (your day, love, work and school, money or friendships), pick a face-down card, and see its traditional upright or reversed meaning plus today's impact in the voice of a funny male best friend. A yearly reading works out your year card and deals a card for each month. Royal fantasy look in black, gold and white, with a castle, candles and a prince. Also: daily tarot pull, year ahead spread, fortune teller.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Grenze+Gotisch:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>.g{fill:url(#au)}</style>
+</head>
+<body>
+<!-- the gold used everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dd8c"/><stop offset=".5" stop-color="#d8a42c"/><stop offset="1" stop-color="#a87418"/></linearGradient></defs></svg>
+
+<main id="home" class="view">
+  <div class="guy">
+    <p class="say">Welcome to my castle. Yes, the crown's real. So, what are we being nosy about?</p>
+    <svg class="scene" viewBox="0 0 600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a07"/><stop offset=".45" stop-color="#4a320c"/><stop offset=".8" stop-color="#c08a22"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path fill="url(#sky)" d="M0 0H600V800H0Z"/>
+      <g fill="#fffaf0"><circle cx="60" cy="90" r="2.5"/><circle cx="140" cy="40" r="2"/><circle cx="210" cy="120" r="2"/><circle cx="420" cy="60" r="2.5"/><circle cx="540" cy="120" r="2"/><circle cx="500" cy="30" r="2"/><circle cx="90" cy="200" r="2"/><circle cx="330" cy="50" r="2"/></g>
+      <circle cx="300" cy="400" r="300" fill="url(#glow)"/><circle cx="300" cy="390" r="185" fill="#fff0c0"/><circle cx="345" cy="350" r="24" fill="#f2d78f"/><circle cx="190" cy="430" r="18" fill="#f2d78f"/>
+      <path fill="#8a6019" d="M0 620V470H20V450H34V470H50V400L78 330L106 400V480H130V460H146V480H168V430L190 372L212 430V800H0ZM600 620V440H580V420H566V440H548V380L520 300L492 380V470H470V450H456V470H436V440L412 386L388 440V800H600Z"/>
+      <path fill="#0d0a07" d="M0 800V540H16V520H34V540H52V520H70V540H88V440L124 350L160 440V600H180V584H196V600H220V800ZM600 800V500H584V480H568V500H550V400L508 290L466 400V580H446V562H430V580H404V800Z"/>
+      <path stroke="#0d0a07" stroke-width="4" d="M124 352V318M508 292V256"/><path fill="#d8a42c" d="M126 318L156 328L126 338ZM510 256L544 267L510 278Z"/>
+      <path fill="#f7dd8c" d="M114 496V476Q124 460 134 476V496ZM496 460V436Q508 418 520 436V460ZM496 540V516Q508 498 520 516V540ZM30 600V582Q38 570 46 582V600Z"/>
+      <path fill="#1d1407" d="M0 0H600V800H586V330Q586 90 300 24Q14 90 14 330V800H0Z"/><path fill="none" stroke="#d8a42c" stroke-width="5" d="M16 800V330Q16 92 300 26Q584 92 584 330V800"/>
+    </svg>
+    <svg viewBox="0 0 440 500" role="img" aria-label="Your bestie, a handsome prince with dark swept hair, a gold crown and an ermine cloak, holding a fan of tarot cards">
+      <defs>
+        <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#f8dfc0"/><stop offset=".6" stop-color="#eec79e"/><stop offset="1" stop-color="#cf9b6c"/></linearGradient>
+        <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b3420"/><stop offset=".5" stop-color="#20150d"/><stop offset="1" stop-color="#0d0a07"/></linearGradient>
+        <linearGradient id="coat" x1="0" x2="1"><stop offset="0" stop-color="#33281a"/><stop offset="1" stop-color="#0d0a07"/></linearGradient>
+        <clipPath id="fc"><path d="M143 186C141 222 143 244 152 262C160 278 176 294 186 301Q201 307 216 301C226 294 242 278 250 262C259 244 261 222 259 186C256 140 146 140 143 186Z"/></clipPath>
+        <clipPath id="e1"><path d="M159 215Q173 202 191 216Q176 224 159 215Z"/></clipPath><clipPath id="e2"><path d="M243 215Q229 202 211 216Q226 224 243 215Z"/></clipPath>
+      </defs>
+      <!-- candles -->
+      <g><path fill="#fffaf0" d="M22 420H44V500H22ZM48 446H68V500H48ZM396 410H418V500H396Z"/><path fill="#d9c9a4" d="M36 420H44V500H36ZM61 446H68V500H61ZM410 410H418V500H410Z"/>
+        <path class="flame" fill="#d8a42c" d="M33 372Q50 402 33 418Q16 402 33 372Z"/><path class="flame b" fill="#d8a42c" d="M58 402Q73 430 58 444Q43 430 58 402Z"/><path class="flame" fill="#d8a42c" d="M407 362Q424 392 407 408Q390 392 407 362Z"/>
+        <path fill="#fffaf0" d="M33 392Q41 408 33 416Q25 408 33 392ZM58 420Q65 434 58 442Q51 434 58 420ZM407 382Q415 398 407 406Q399 398 407 382Z"/></g>
+      <!-- hair behind -->
+      <path fill="#0d0a07" d="M139 222C116 150 142 84 202 84C262 84 288 150 263 222Z"/>
+      <!-- cloak and coat -->
+      <path fill="#0d0a07" d="M44 500C48 410 86 352 170 326H234C318 352 354 410 358 500Z"/>
+      <path fill="url(#coat)" d="M112 500C116 420 140 366 172 330H230C264 366 288 420 292 500Z"/>
+      <path fill="none" stroke="#d8a42c" stroke-width="4" d="M201 372V500M152 500C152 450 168 410 186 380M250 500C250 450 234 410 216 380"/>
+      <path fill="none" stroke="#d8a42c" stroke-width="3" d="M164 470q-14-8-10-22M172 440q-14-6-12-20M238 470q14-8 10-22M230 440q14-6 12-20"/>
+      <g fill="#f7dd8c"><circle cx="201" cy="408" r="6"/><circle cx="201" cy="440" r="6"/><circle cx="201" cy="472" r="6"/></g>
+      <!-- neck -->
+      <path fill="#e3b68a" d="M160 256H242V326Q202 356 160 326Z"/><path fill="#a87247" d="M160 268Q201 326 242 268V300Q206 336 160 296Z"/>
+      <!-- collar -->
+      <path fill="#0d0a07" stroke="#d8a42c" stroke-width="4" stroke-linejoin="round" d="M156 292L142 338L195 378L200 346Q170 328 156 292ZM246 292L260 338L207 378L202 346Q232 328 246 292Z"/>
+      <!-- ermine -->
+      <path fill="#fffaf0" d="M154 326C104 338 54 372 36 432C52 444 66 432 78 442C92 432 104 444 118 432C130 400 158 384 184 374ZM248 326C298 338 348 372 366 432C350 444 336 432 324 442C310 432 298 444 284 432C272 400 244 384 218 374Z"/>
+      <path fill="#e3d2ab" d="M36 432C52 444 66 432 78 442C92 432 104 444 118 432C122 420 130 410 138 402C110 418 70 424 40 420ZM366 432C350 444 336 432 324 442C310 432 298 444 284 432C280 420 272 410 264 402C292 418 332 424 362 420Z"/>
+      <path fill="#0d0a07" d="M92 372l5 14-8 1ZM124 354l6 14-9 1ZM66 402l5 13-8 1ZM112 398l5 14-8 1ZM150 356l5 13-8 1ZM310 372l3 15-8-1ZM278 354l3 15-9-1ZM336 402l3 14-8-1ZM290 398l3 15-8-1ZM252 356l3 14-8-1Z"/>
+      <path fill="none" stroke="#d8a42c" stroke-width="5" d="M150 352Q201 420 252 352"/><path fill="#d8a42c" stroke="#7c5512" stroke-width="2" d="M201 376L217 396L201 418L185 396Z"/><circle cx="201" cy="396" r="7" fill="#0d0a07"/>
+      <!-- ears, face -->
+      <path fill="#e6ba8d" d="M146 206C132 198 132 238 150 240ZM256 206C270 198 270 238 252 240Z"/>
+      <path fill="url(#skin)" d="M143 186C141 222 143 244 152 262C160 278 176 294 186 301Q201 307 216 301C226 294 242 278 250 262C259 244 261 222 259 186C256 140 146 140 143 186Z"/>
+      <g clip-path="url(#fc)"><path fill="#b67d4f" opacity=".42" d="M262 160V300H206C230 286 236 262 238 246C248 232 244 200 238 180Z"/><path fill="#b67d4f" opacity=".3" d="M140 236C154 244 160 258 172 284H140ZM140 140H262V184Q200 160 140 194Z"/><path fill="#c98d5e" opacity=".35" d="M188 288Q201 281 214 288L208 300H194Z"/></g>
+      <g clip-path="url(#fc)"><path fill="#4b3420" opacity=".2" d="M140 226C152 250 166 262 178 260Q201 250 224 260C236 262 250 250 262 226V310H140ZM182 268Q201 284 222 266Q201 258 182 268Z" fill-rule="evenodd"/></g>
+      <!-- eyes -->
+      <path fill="#fffaf0" d="M159 215Q173 202 191 216Q176 224 159 215ZM243 215Q229 202 211 216Q226 224 243 215Z"/>
+      <g clip-path="url(#e1)"><circle cx="176" cy="213" r="8.5" fill="#8a5a14"/><circle cx="176" cy="213" r="4" fill="#0d0a07"/><circle cx="179" cy="210" r="2" fill="#fff"/></g>
+      <g clip-path="url(#e2)"><circle cx="227" cy="213" r="8.5" fill="#8a5a14"/><circle cx="227" cy="213" r="4" fill="#0d0a07"/><circle cx="230" cy="210" r="2" fill="#fff"/></g>
+      <g fill="none" stroke="#1a110a" stroke-linecap="round"><path stroke-width="3.6" d="M156 214Q173 200 191 215M246 214Q229 200 211 215"/><path stroke-width="1.3" opacity=".6" d="M163 204Q175 196 189 205M239 204Q227 196 213 205M166 221Q176 225 185 221M236 221Q226 225 217 221"/></g>
+      <path fill="#1a110a" d="M149 201Q168 184 194 197L193 205Q170 195 149 201ZM253 197Q234 180 208 196L209 204Q232 192 253 197Z"/>
+      <!-- nose, mouth -->
+      <path fill="none" stroke="#a96d41" stroke-width="2.4" stroke-linecap="round" d="M206 210Q208 232 212 243Q211 250 203 250M191 248Q195 252 199 250"/><path fill="#fff1da" opacity=".7" d="M199 206Q197 228 199 240Q203 240 202 206Z"/>
+      <path fill="#b8775a" d="M182 268Q193 262 201 265Q209 261 222 264Q212 270 201 270Q191 270 182 268Z"/><path fill="#cc8f72" d="M184 269Q201 273 220 265Q213 281 201 281Q190 280 184 269Z"/>
+      <path fill="none" stroke="#6e3524" stroke-width="2" stroke-linecap="round" d="M180 268Q201 273 224 262"/>
+      <!-- hair front -->
+      <path fill="url(#hair)" d="M176 134C158 146 152 164 150 188L147 224L140 220C126 176 126 144 142 122C162 92 240 86 264 122C278 146 276 180 262 220L255 224L253 190C250 172 240 164 226 162C204 158 188 150 176 134Z"/>
+      <path fill="url(#hair)" d="M172 124C168 146 178 164 206 176C196 178 172 174 160 154C154 144 158 130 172 124Z"/>
+      <path fill="none" stroke="#7a5830" stroke-width="2.2" stroke-linecap="round" d="M162 126C146 142 142 162 141 192M190 124C212 148 246 146 258 184M206 118C234 128 256 140 264 170M168 136C166 150 174 162 186 169"/>
+      <!-- crown -->
+      <g transform="translate(202 116) scale(.88 .8) translate(-202 -116)"><path fill="url(#au)" stroke="#7c5512" stroke-width="2.5" stroke-linejoin="round" d="M140 122L126 56L160 86L176 36L202 80L228 36L244 86L278 56L264 122Q202 98 140 122Z"/>
+      <path fill="#0d0a07" d="M141 108Q202 84 263 108L264 122Q202 98 140 122Z"/><path fill="none" stroke="#f7dd8c" stroke-width="2.5" d="M140 108Q202 84 264 108M140 123Q202 99 264 123"/>
+      <g fill="#fffaf0" stroke="#7c5512" stroke-width="2"><circle cx="126" cy="54" r="6"/><circle cx="176" cy="34" r="7"/><circle cx="228" cy="34" r="7"/><circle cx="278" cy="54" r="6"/><circle cx="202" cy="102" r="5"/><circle cx="170" cy="107" r="4"/><circle cx="234" cy="107" r="4"/></g></g>
+      <!-- cards and gloved hand -->
+      <g id="fan"></g>
+      <path fill="#0d0a07" stroke="#d8a42c" stroke-width="4" d="M276 500L282 474H352L362 500Z"/>
+      <path fill="#fffaf0" stroke="#8d7445" stroke-width="2.2" stroke-linejoin="round" d="M284 476C276 456 280 436 292 430C290 418 304 412 310 422C316 412 330 414 331 425C340 419 351 426 349 437C360 440 358 460 348 476Z"/>
+      <path fill="none" stroke="#8d7445" stroke-width="2.2" stroke-linecap="round" d="M310 422Q314 436 310 450M331 425Q334 440 329 452M292 430Q294 444 304 452M349 437Q349 448 343 456"/>
+    </svg>
+  </div>
+  <div class="ask">
+    <h1 id="h-home" tabindex="-1">What are we reading today?</h1>
+    <div id="topics"></div>
+    <details>
+      <summary>How real tarot works</summary>
+      <p>A full tarot deck has 78 cards: 22 major arcana for life's big themes and 56 minor arcana for everyday details. This app reads with the 22 majors.</p>
+      <p>The reader shuffles while you think of a question, then you draw a card. If it lands upside down, it's "reversed" and gets a different meaning. Every shuffle here can flip cards too.</p>
+      <p>Tarot began as a card game in 15th-century Italy, and fortune-telling came about three centuries later. The original meanings shown here are from A. E. Waite, who created the famous Rider-Waite deck with artist Pamela Colman Smith in 1909.</p>
+      <p>Tarot can't prove what will happen. People use it to think about their life from a new angle, so take the message that helps and leave the rest.</p>
+    </details>
+  </div>
+</main>
+
+<main id="table" class="view" hidden>
+  <div class="bar"><button id="back">Change topic</button><button id="shuffle">Shuffle</button></div>
+  <div><h2 id="h-table" tabindex="-1">Pick your card</h2><p id="hint"></p></div>
+  <div id="spread"></div>
+</main>
+
+<main id="read" class="view" hidden>
+  <div class="stage"><div class="card" id="card"></div></div>
+  <div class="text">
+    <div><h2 id="name" tabindex="-1"></h2><p id="key"></p></div>
+    <div><h3 style="margin-bottom:8px">Original meaning</h3><p id="book" class="book"></p><p class="src">A. E. Waite's Key to the Tarot, early 1900s. Old books were dramatic, so here it is in normal words:</p><p id="mean" style="margin-top:8px"></p></div>
+    <div><h3 id="about" style="margin-bottom:8px"></h3><p id="msg"></p></div>
+    <div><h3>Do this today</h3><p id="todo"></p></div>
+    <div class="act"><button id="again">Pull another card</button><button id="topic">Change topic</button></div>
+  </div>
+</main>
+
+<main id="year" class="view" hidden>
+  <div class="top">
+    <div class="bar"><button id="yback">Change topic</button></div>
+    <h2 id="h-year" tabindex="-1">Your year in cards</h2>
+    <p style="margin-top:8px">Your birthday picks the card that sets the theme for your year.</p>
+    <form id="bday">
+      <label>Birth month<select id="bm"></select></label>
+      <label>Birth day<select id="bd"></select></label>
+      <label>Year to read<select id="by"></select></label>
+    </form>
+    <div id="ycard" hidden>
+      <div class="pic" id="ypic"></div>
+      <div class="words">
+        <h2 id="yname"></h2>
+        <p class="bubble" id="ymsg"></p>
+        <div><h3>Original meaning</h3><p id="ybook"></p></div>
+        <div><h3>In normal words</h3><p id="ymean"></p></div>
+        <p class="src" id="ymath"></p>
+      </div>
+    </div>
+  </div>
+  <div class="low">
+    <h2>Month by month</h2>
+    <p style="margin-top:8px">One shuffled card for each month. Tap to flip. They stay saved in this browser.</p>
+    <div id="months"></div>
+    <div id="mread" aria-live="polite"></div>
+    <div class="act" style="margin-top:22px"><button id="flipall">Flip them all</button><button id="redeal">Deal new months</button></div>
+  </div>
+</main>
+
+<script src="art.js"></script>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
