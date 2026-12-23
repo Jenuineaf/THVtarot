@@ -1,4 +1,4 @@
-# Tarot with your prince
+# THVtarot
 
 Ask a handsome prince about your day or your year. He speaks to you from his throne, then you choose a card from the circle on his table and he tells you what it means. Then ask what it says about any part of your day. Pearl, liquid gold and a lot of glitter.
 
